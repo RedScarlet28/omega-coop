@@ -1,0 +1,6 @@
+SubScene {
+ Parent "{DAA8860C19E9A93A}worlds/SP/Story/SharedMilitaryPresence/SharedMilitaryPresence.ent"
+}
+Layer default {
+ Index 0
+}

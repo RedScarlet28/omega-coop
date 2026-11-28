@@ -1,0 +1,4029 @@
+SCR_BaseGameMode GameModeSF_SinglePlayer1 : "{F059F2762322F0AE}Prefabs/Systems/ScenarioFramework/GameModeSF_SinglePlayer.et" {
+ components {
+  SCR_CommandingManagerComponent "{654AD37E5596B583}" {
+   m_sCommandsConfigPath "{FEAD904E0A764E98}Configs/Commanding/KS_Commands.conf"
+  }
+  SCR_GameModeHealthSettings "{5A22E11F9ACBB1DF}" {
+   m_bPermitUnconsciousness 1
+   m_bPermitUnconsciousVON 0
+  }
+  OMC_CoopGameModeComponent "{A10C1178A13C4D28}" {
+  }
+  SCR_PlayerSpawnPointManagerComponent "{9A40F2AB3CEBBCBE}" {
+   m_SpawnPointPrefab "{F6CAD21EDD2D1964}Prefabs/MP/Spawning/PlayerSpawnPoint.et"
+   m_bDeployableSpawnPointsEnabled 0
+  }
+  SCR_RespawnTimerComponent "{ABE81EFC2E243271}" {
+   m_fRespawnTime 20
+  }
+  SCR_GameModeSFManager "{5A96783ABCA252AE}" {
+   m_aDebugActions {
+    SCR_ScenarioFrameworkDebugAction "{658883B467267288}" {
+     m_sDebugActionName "Raise Notoriety"
+     m_aDebugActions {
+      SCR_ScenarioFrameworkActionAddNotoriety "{658883B48F6A666E}" {
+       m_fChange 1
+      }
+     }
+    }
+   }
+   m_sVoiceOverDataConfig "{BD1FBEBCC1CDAE7F}Configs/VoiceData/KS/KS04.conf"
+  }
+  SCR_GameOverScreenManagerComponent "{56DEC646298AD219}" {
+   m_GameOverScreenConfig SCR_GameOverScreenConfig "{56DEC6462FFDD82D}" {
+    m_aGameOverScreens {
+     SCR_RandomMessageGameOverScreenInfo "{61D2B524755D418A}" {
+      m_OptionalParams SCR_BaseGameOverScreenInfoOptional "{56EEDCE2B507E635}" {
+       m_sTitle "#AR-SP01_Debriefing_Header_Fail-UC"
+       m_sSubtitle "#AR-KS01_Debriefing_Body_KIA"
+       m_sDebriefing "#AR-KS04_Debriefing_Body_Long_KIA"
+      }
+     }
+     SCR_BaseGameOverScreenInfo "{61D2B524744E31B5}" {
+      m_OptionalParams SCR_BaseGameOverScreenInfoOptional "{6120B03B2E486505}" {
+       m_sSubtitle "#AR-KS04_Debriefing_Body_Win"
+       m_sImageTexture "{6EA7CAF5511D4F7C}UI/Textures/Flags/Flag_Omega.edds"
+       m_sDebriefing "#AR-KS04_Debriefing_Body_Long_Win"
+      }
+      m_bPauseGameOnGameOverScreen 1
+     }
+     SCR_BaseGameOverScreenInfo "{61D2B5247B62E208}" {
+      m_sBaseGameOverScreenOverwrite "{F94857313E410E60}UI/layouts/HUD/GameOver/EndScreen/EndScreen_Death.layout"
+      m_OptionalParams SCR_BaseGameOverScreenInfoOptional "{6120B03B0B8526BB}" {
+       m_sSubtitle "#AR-KS01_Debriefing_Body_KIA"
+       m_sDebriefing "#AR-KS04_Debriefing_Body_Long_KIA"
+      }
+      m_bPauseGameOnGameOverScreen 1
+     }
+     SCR_BaseGameOverScreenInfo "{61D2B5247AC25B65}" {
+      m_GameOverContentLayout "{351C155BD47BCD2A}UI/layouts/HUD/GameOver/EndScreen/EndScreenContent_DeathDefault.layout"
+      m_sBaseGameOverScreenOverwrite "{F94857313E410E60}UI/layouts/HUD/GameOver/EndScreen/EndScreen_Death.layout"
+      m_OptionalParams SCR_BaseGameOverScreenInfoOptional "{615EA1A6CDD73B4E}" {
+       m_sTitle "#AR-SP01_Debriefing_Header_Fail-UC"
+       m_sSubtitle "#AR-KS01_Debriefing_Body_Timeout"
+       m_sDebriefing "#AR-KS04_Debriefing_Body_Long_Timeout"
+       m_sAudioOneShot "SOUND_ONDEATH"
+      }
+      m_bPauseGameOnGameOverScreen 1
+     }
+     SCR_BaseGameOverScreenInfo "{65F089E69570E9BD}" {
+      m_GameOverScreenId END2
+      m_GameOverContentLayout "{351C155BD47BCD2A}UI/layouts/HUD/GameOver/EndScreen/EndScreenContent_DeathDefault.layout"
+      m_sBaseGameOverScreenOverwrite "{F94857313E410E60}UI/layouts/HUD/GameOver/EndScreen/EndScreen_Death.layout"
+      m_OptionalParams SCR_BaseGameOverScreenInfoOptional "{615EA1A6CDD73B4E}" {
+       m_sTitle "#AR-SP01_Debriefing_Header_Fail-UC"
+       m_sSubtitle "#AR-KS01_Debriefing_Body_FriendlyFire"
+       m_sImageTexture "{46FB2FB2C2125A3C}UI/Textures/Flags/US-flag-base-3it.edds"
+       m_sDebriefing "#AR-KS04_Debriefing_Body_Long_FriendlyFire"
+       m_sAudioOneShot "SOUND_ONDEATH"
+      }
+      m_bPauseGameOnGameOverScreen 1
+     }
+    }
+   }
+  }
+  SCR_PSNActivityComponent "{66466A477A9DCDE8}" {
+   m_sActivityID "KS04"
+   m_sNextActivityID "KS05"
+  }
+  SCR_RespawnBriefingComponent "{613C99B6F7129751}" {
+   m_sJournalConfigPath "{C9A5E963FFA2BC2C}Configs/Journal/Journal_KS04.conf"
+   m_bShowJournalOnStart 1
+  }
+  SCR_ScenarioFrameworkNotorietyComponent "{6584A2B04B108B13}" {
+   m_fBaseNotorietyLoss 0
+   m_aNotorietyLevels {
+    SCR_ScenarioFrameworkNotorietyLevel "{6584A2B040FBC7FA}" {
+     m_iAlertMeterThreshold 3
+     m_aActions {
+      SCR_ScenarioFrameworkSetSignal "{6584A2B0E8E53764}" {
+       m_iMaxNumberOfActivations 1
+       m_Getter SCR_ScenarioFrameworkGetEntityByName "{65668333A91D29E4}" {
+        m_sEntityName "SIREN_1"
+       }
+       m_sSignal "Siren"
+       m_iValue 1
+      }
+      SCR_ScenarioFrameworkSetSignal "{6584A2B0E621D41F}" {
+       m_iMaxNumberOfActivations 1
+       m_Getter SCR_ScenarioFrameworkGetEntityByName "{65668333A91D29E4}" {
+        m_sEntityName "SIREN_2"
+       }
+       m_sSignal "Siren"
+       m_iValue 1
+      }
+      SCR_ScenarioFrameworkSetSignal "{658683281BDC52F3}" {
+       m_iMaxNumberOfActivations 1
+       m_Getter SCR_ScenarioFrameworkGetEntityByName "{65668333A91D29E4}" {
+        m_sEntityName "SIREN_3"
+       }
+       m_sSignal "Siren"
+       m_iValue 1
+      }
+      SCR_ScenarioFrameworkActionAI "{658883A8F92FF2E8}" {
+       m_Getter SCR_ScenarioFrameworkGetArrayOfAIsFromArea "{658883A8F7FA22D1}" {
+        m_aAreasName {
+         "TopBaseArea"
+         "MilitaryBaseArena"
+         "NearbyMilitaryPresenceArea"
+         "Base_Armory_Area"
+        }
+       }
+       m_aAIActions {
+        SCR_ScenarioFrameworkAIActionOnThreatStateChanged "{658883AF15FE6599}" {
+         m_eAIThreatState ALERTED
+        }
+       }
+      }
+      SCR_ScenarioFrameworkActionWaitAndExecute "{65DE7D99413384DD}" {
+       m_iDelayInSeconds 30
+       m_iDelayInSecondsMax 60
+       m_aActions {
+        SCR_ScenarioFrameworkSetSignal "{65DE7D9975981969}" {
+         m_iMaxNumberOfActivations 1
+         m_Getter SCR_ScenarioFrameworkGetEntityByName "{65668333A91D29E4}" {
+          m_sEntityName "SIREN_1"
+         }
+         m_sSignal "Siren"
+        }
+        SCR_ScenarioFrameworkSetSignal "{65DE7D99776A2202}" {
+         m_iMaxNumberOfActivations 1
+         m_Getter SCR_ScenarioFrameworkGetEntityByName "{65668333A91D29E4}" {
+          m_sEntityName "SIREN_2"
+         }
+         m_sSignal "Siren"
+        }
+        SCR_ScenarioFrameworkSetSignal "{65DE7D997605685D}" {
+         m_iMaxNumberOfActivations 1
+         m_Getter SCR_ScenarioFrameworkGetEntityByName "{65668333A91D29E4}" {
+          m_sEntityName "SIREN_3"
+         }
+         m_sSignal "Siren"
+        }
+       }
+      }
+     }
+    }
+    SCR_ScenarioFrameworkNotorietyLevel "{658883A89B9832AF}" {
+     m_iAlertMeterThreshold 6
+     m_aActions {
+      SCR_ScenarioFrameworkActionAI "{658883A89E5FCFF6}" {
+       m_iMaxNumberOfActivations 1
+       m_Getter SCR_ScenarioFrameworkGetArrayOfLayerBases "{658883A89404539C}" {
+        m_aLayerBaseNames {
+         "QRF_E_SQUAD"
+         "QRF_E_TEAM"
+        }
+       }
+       m_aAIActions {
+        SCR_ScenarioFrameworkAIAddWaypoint "{658883A88A48C5B0}" {
+         m_Getter SCR_ScenarioFrameworkGetLayerBase "{658883A88F5E2A82}" {
+          m_sLayerBaseName "QRF_E_W_GETOUT"
+         }
+         m_bAddOnTopOfQueue 1
+         m_bClearPreviousWaypoints 1
+        }
+       }
+      }
+     }
+    }
+    SCR_ScenarioFrameworkNotorietyLevel "{658883B43F7C344B}" {
+     m_iAlertMeterThreshold 15
+     m_aActions {
+      SCR_ScenarioFrameworkActionSetEntityPosition "{658883B4215B127C}" {
+       m_iMaxNumberOfActivations 1
+       m_EntityGetter SCR_ScenarioFrameworkGetSpawnedEntity "{658883B426597A06}" {
+        m_sLayerName "QRF_N_WP_MOVE"
+       }
+       m_DestinationEntityGetter SCR_ScenarioFrameworkGetPlayerEntity "{658883B45022E9CF}" {
+       }
+      }
+      SCR_ScenarioFrameworkActionAI "{658883B455BE579B}" {
+       m_iMaxNumberOfActivations 1
+       m_Getter SCR_ScenarioFrameworkGetLayerBase "{658883B4413960CA}" {
+        m_sLayerBaseName "QRF_N_RU_SF"
+       }
+       m_aAIActions {
+        SCR_ScenarioFrameworkAIAddWaypoint "{658883B47963AFBE}" {
+         m_Getter SCR_ScenarioFrameworkGetLayerBase "{658883B47A694EBB}" {
+          m_sLayerBaseName "QRF_N_WP_GETIN"
+         }
+         m_bAddOnTopOfQueue 1
+         m_bClearPreviousWaypoints 1
+        }
+        SCR_ScenarioFrameworkAIActionOnWaypointCompleted "{658883BB58C7FCA3}" {
+         m_Getter SCR_ScenarioFrameworkGetLayerBase "{658883BB5B732A54}" {
+          m_sLayerBaseName "QRF_N_WP_GETIN"
+         }
+         m_aActionsOnWaypointCompleted {
+          SCR_ScenarioFrameworkActionAI "{658883BB5E994E45}" {
+           m_Getter SCR_ScenarioFrameworkGetLayerBase "{658883BB9F58A4B1}" {
+            m_sLayerBaseName "QRF_N_BTR_CREW"
+           }
+           m_aAIActions {
+            SCR_ScenarioFrameworkAIAddWaypoint "{658883BB9623232F}" {
+             m_Getter SCR_ScenarioFrameworkGetLayerBase "{658883BBD68B4E59}" {
+              m_sLayerBaseName "QRF_N_WP_MOVE"
+             }
+             m_bAddOnTopOfQueue 1
+             m_bClearPreviousWaypoints 1
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+      SCR_ScenarioFrameworkActionAI "{658883A20F0C21E5}" {
+       m_Getter SCR_ScenarioFrameworkGetLayerBase "{658883A2031476DA}" {
+        m_sLayerBaseName "QRF_N_BRDM_CREW"
+       }
+       m_aAIActions {
+        SCR_ScenarioFrameworkAIAddWaypoint "{658883A23AAFA2C8}" {
+         m_Getter SCR_ScenarioFrameworkGetLayerBase "{658883A232E08138}" {
+          m_sLayerBaseName "QRF_N_WP_MOVE"
+         }
+         m_bAddOnTopOfQueue 1
+         m_bClearPreviousWaypoints 1
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+  SCR_TimeAndWeatherHandlerComponent "{613C99B78F9E5161}" {
+   m_bUsePredefineStartingTimeAndWeather 1
+   m_aStartingWeatherAndTime {
+    SCR_TimeAndWeatherState "{6488A005CA223E6A}" {
+     m_sWeatherPresetName "Overcast"
+     m_iStartingHour 14
+     m_iStartingMinutes 50
+    }
+   }
+   m_bWindOverride 1
+   m_fWindSpeed 6.333
+   m_bFogOverride 1
+   m_fFogAmount 0.8
+   m_fFogHeightDensity 0.815
+   m_iDay 11
+   m_iMonth 10
+  }
+ }
+ coords 6163.976 422.014 6366.944
+ PlayerControllerPrefab "{B87DAA30F05105A4}Prefabs/Characters/Core/KS_PlayerControllerSP.et"
+}
+SCR_LoadoutManager LoadoutManager_USxUSSR {
+ components {
+  RplComponent "{648A9225BED91CE4}" {
+   Streamable Disabled
+  }
+ }
+ Flags 0 0x3
+ coords 6163.947 422.059 6367.888
+ m_aPlayerLoadouts {
+  SCR_FactionPlayerLoadout "{64E8F1B9093180CA}" {
+   m_sLoadoutName "#AR-Role_Rifleman"
+   m_sLoadoutResource "{D54A897C8B91FDC4}Prefabs/Characters/Factions/BLUFOR/US_Army/KS/PlayerLoadouts/KS_PlayerRifleman.et"
+   m_sAffiliatedFaction "US"
+  }
+  SCR_FactionPlayerLoadout "{65048BFB111CB9AB}" {
+   m_sLoadoutName "#AR-Role_AutomaticRifleman"
+   m_sLoadoutResource "{DD4E3B8CFB7007A0}Prefabs/Characters/Factions/BLUFOR/US_Army/KS/PlayerLoadouts/KS_PlayerAR.et"
+   m_sAffiliatedFaction "US"
+  }
+  SCR_FactionPlayerLoadout "{65048BFB093FA24D}" {
+   m_sLoadoutName "#AR-Role_Grenadier"
+   m_sLoadoutResource "{D09B45AD0CC76E8A}Prefabs/Characters/Factions/BLUFOR/US_Army/KS/PlayerLoadouts/KS_PlayerGL.et"
+   m_sAffiliatedFaction "US"
+  }
+  SCR_FactionPlayerLoadout "{65048BFB0072988C}" {
+   m_sLoadoutName "#AR-Role_Sniper"
+   m_sLoadoutResource "{87F1742F031130D3}Prefabs/Characters/Factions/BLUFOR/US_Army/KS/PlayerLoadouts/KS_PlayerMarksman.et"
+   m_sAffiliatedFaction "US"
+  }
+  SCR_FactionPlayerLoadout "{65048BFB353BECC2}" {
+   m_sLoadoutName "#AR-Role_Sharpshooter"
+   m_sLoadoutResource "{8E5EFC9F59D2AFDC}Prefabs/Characters/Factions/BLUFOR/US_Army/KS/PlayerLoadouts/KS_PlayerSharpshooter.et"
+   m_sAffiliatedFaction "US"
+  }
+ }
+ {
+  CommentEntity {
+   coords 0 1 0
+   m_Comment "LoadoutManager_USxUSSR: "\
+   "Configure desired loadouts"
+   m_Color 0 0 0
+   m_FaceCamera 1
+   m_TextBackground 1
+   m_BackgroundColor 1 0.6 0
+   m_BackgroundTransparency 0
+  }
+ }
+}
+GenericEntity : "{09990A01FAB36C84}Prefabs/Props/Military/AmmoBoxes/EquipmentBoxStack/USSR/EquipmentBoxStack_USSR_01_V2.et" {
+ coords 6500.126 493.639 6647.833
+ angles -3.926 -36.402 0
+}
+$grp GenericEntity : "{19600CCA33279D20}Prefabs/Weapons/Magazines/Magazine_762x54_SVD_10rnd_7BZ3API.et" {
+ {
+  coords 6505.075 494.288 6650.728
+  angles -0.021 154.475 -90.056
+ }
+ {
+  coords 6504.987 494.288 6650.859
+  angles -0.039 134.194 -90.045
+ }
+}
+GenericEntity : "{34AD2F398FDFE5B3}Prefabs/Props/Military/AmmoBoxes/EquipmentBoxStack/USSR/EquipmentBoxStack_USSR_01_V5.et" {
+ coords 6503.624 493.62 6650.394
+ angles 0 144.944 0
+}
+$grp GenericEntity : "{3EB02CDAD5F23C82}Prefabs/Weapons/Rifles/SVD/Rifle_SVD.et" {
+ {
+  components {
+   WeaponComponent "{CFBAA4B706BA66E8}" {
+    components {
+     MuzzleComponent "{CA6BE4D6B867541F}" {
+      MagazineTemplate ""
+     }
+    }
+   }
+  }
+  coords 6506.062 494.286 6649.242
+  angles 0 -34.296 90.589
+ }
+ {
+  components {
+   WeaponComponent "{CFBAA4B706BA66E8}" {
+    components {
+     MuzzleComponent "{CA6BE4D6B867541F}" {
+      MagazineTemplate ""
+     }
+    }
+   }
+  }
+  coords 6505.985 494.286 6649.836
+  angles 0 145.704 -90.589
+ }
+}
+GenericEntity : "{58F91BD9331B6A9D}Prefabs/Props/Military/AmmoBoxes/EquipmentBoxStack/USSR/EquipmentBoxStack_USSR_01_V6.et" {
+ coords 6503.31 493.62 6645.065
+ angles 0 145.696 0
+}
+$grp GenericEntity : "{5F365605E36597FB}Prefabs/Weapons/MachineGuns/RPK74/MG_RPK74N.et" {
+ {
+  components {
+   WeaponComponent "{CFBAA4B706BA66E8}" {
+    components {
+     MuzzleComponent "{50F64C4591CD7AA6}" {
+      MagazineTemplate ""
+     }
+    }
+   }
+  }
+  coords 6502.689 494.053 6646.982
+  angles 78.982 -21.053 -158.97
+ }
+ {
+  components {
+   WeaponComponent "{CFBAA4B706BA66E8}" {
+    components {
+     MuzzleComponent "{50F64C4591CD7AA6}" {
+      MagazineTemplate ""
+     }
+    }
+   }
+  }
+  coords 6502.979 494.051 6647.165
+  angles 78.982 -21.053 -158.97
+ }
+ {
+  components {
+   WeaponComponent "{CFBAA4B706BA66E8}" {
+    components {
+     MuzzleComponent "{50F64C4591CD7AA6}" {
+      MagazineTemplate ""
+     }
+    }
+   }
+  }
+  coords 6500.634 494.053 6646.229
+  angles 78.982 156.476 -158.97
+ }
+ {
+  components {
+   WeaponComponent "{CFBAA4B706BA66E8}" {
+    components {
+     MuzzleComponent "{50F64C4591CD7AA6}" {
+      MagazineTemplate ""
+     }
+    }
+   }
+  }
+  coords 6501.59 494.051 6646.902
+  angles 78.982 156.476 -158.97
+ }
+}
+$grp Projectile : "{609E216CBF8D0B68}Prefabs/Weapons/Ammo/Ammo_Rocket_PG7VL.et" {
+ {
+  coords 6741.358 442.165 6796.876
+  angles 0.414 136.727 0
+ }
+ {
+  coords 6741.632 442.651 6797.508
+  angles -1.217 156.824 0
+ }
+ {
+  coords 6741.857 442.655 6797.354
+  angles 0 162.921 0
+ }
+ {
+  coords 6742.184 442.279 6796.766
+  angles 75.991 -41.534 87.518
+ }
+ {
+  coords 6504.932 494.807 6651.185
+  angles 1.889 116.961 0.792
+ }
+ {
+  coords 6505.206 494.807 6650.762
+  angles 1.889 124.522 0.792
+ }
+ {
+  coords 6505.441 494.807 6650.388
+  angles 1.889 -64.399 0.792
+ }
+}
+GenericEntity : "{65CD3EE14677E3AA}Prefabs/Props/Military/AmmoBoxes/EquipmentBoxStack/USSR/EquipmentBoxStack_USSR_01_V1.et" {
+ coords 6776.38 442.28 6736.202
+ angles 0 -5.605 0
+}
+$grp GenericEntity : "{7A82FE978603F137}Prefabs/Weapons/Launchers/RPG7/Launcher_RPG7.et" {
+ {
+  components {
+   WeaponComponent "{CFBAA4B706BA66E8}" {
+    components {
+     SCR_MuzzleInMagComponent "{50F65D04F21F7633}" {
+      AmmoTemplate ""
+     }
+    }
+   }
+  }
+  coords 6741.45 442.162 6797.032
+  angles -0.348 -39.325 81.891
+ }
+ {
+  coords 6502.098 494.221 6646.73
+  angles 79.648 -36.107 0
+ }
+ {
+  coords 6501.963 494.221 6646.631
+  angles 79.648 -36.107 0
+ }
+}
+$grp GenericEntity : "{7C45EC94C698246B}Prefabs/Weapons/Launchers/RPG75/Launcher_RPG75.et" {
+ {
+  coords 6751.231 442.166 6801.967
+  angles 0 -177.1 0
+ }
+ {
+  coords 6751.106 442.166 6801.972
+  angles 0 -177.1 0
+ }
+ {
+  coords 6751.007 442.166 6801.979
+  angles 0 -177.1 0
+ }
+ {
+  coords 6781.197 442.973 6731.224
+  angles 0 -58.564 0
+ }
+ {
+  coords 6780.849 442.973 6731.193
+  angles 0 -53.46 0
+ }
+ {
+  coords 6780.606 442.973 6731.155
+  angles 0 -56.989 0
+ }
+}
+$grp GenericEntity : "{90976DC90A223095}Prefabs/Items/Equipment/Detonators/BlastingMachine_KPM_3U1/BlastingMachine_KPM_3U1.et" {
+ {
+  coords 6740.426 442.186 6798.477
+  angles 0 93.186 0
+ }
+ {
+  coords 6534.388 493.831 6646.455
+ }
+ {
+  coords 6778.377 442.927 6734.575
+  angles 0 -97.377 0
+ }
+ {
+  coords 6778.363 442.927 6734.729
+  angles 0 -93.918 0
+ }
+ {
+  coords 6778.333 442.927 6734.888
+  angles 0 -99.014 0
+ }
+ {
+  coords 6506.016 494.775 6649.281
+  angles 0 -132.257 0
+ }
+ {
+  coords 6505.911 494.775 6649.463
+  angles 0 -119.185 0
+ }
+}
+$grp GenericEntity : "{96DFD2E7E63B3386}Prefabs/Weapons/Rifles/AK74/Rifle_AK74N.et" {
+ {
+  components {
+   WeaponComponent "{CFBAA4B706BA66E8}" {
+    components {
+     MuzzleComponent "{CA6BE4D6B867541F}" {
+      MagazineTemplate ""
+     }
+    }
+   }
+  }
+  coords 6503.498 494.055 6647.489
+  angles 72.798 -41.27 -104.271
+ }
+ {
+  components {
+   WeaponComponent "{CFBAA4B706BA66E8}" {
+    components {
+     MuzzleComponent "{CA6BE4D6B867541F}" {
+      MagazineTemplate ""
+     }
+    }
+   }
+  }
+  coords 6501.82 494.062 6647.016
+  angles 75.825 155.968 107.32
+ }
+}
+$grp GenericEntity : "{97064F8597F2D7BF}Prefabs/Weapons/Explosives/DemoBlock_TSh400g/DemoBlock_TSh400g.et" {
+ {
+  coords 6740.959 442.186 6797.915
+  angles 0 140.04 0
+ }
+ {
+  coords 6740.995 442.186 6797.856
+  angles 0 140.04 0
+ }
+ {
+  coords 6741.049 442.186 6797.806
+  angles 0 140.04 0
+ }
+ {
+  coords 6741.141 442.186 6797.883
+  angles 0 135.219 0
+ }
+ {
+  coords 6741.089 442.186 6797.937
+  angles 0 140.04 0
+ }
+ {
+  coords 6741.047 442.186 6797.986
+  angles 0 140.04 0
+ }
+ {
+  coords 6534.558 493.885 6646.631
+  angles 0 46.854 0
+ }
+ {
+  coords 6534.607 493.892 6646.678
+  angles 0 46.854 0
+ }
+ {
+  coords 6534.661 493.892 6646.728
+  angles 0 46.854 0
+ }
+ {
+  coords 6534.741 493.904 6646.644
+  angles 0 46.854 0
+ }
+ {
+  coords 6534.687 493.891 6646.594
+  angles 0 46.854 0
+ }
+ {
+  coords 6534.638 493.874 6646.548
+  angles 0 46.854 0
+ }
+ {
+  coords 6778.373 442.926 6734.241
+  angles 0 -96.79 0
+ }
+ {
+  coords 6778.447 442.926 6734.246
+  angles 0 -96.79 0
+ }
+ {
+  coords 6778.523 442.926 6734.252
+  angles 0 -96.79 0
+ }
+ {
+  coords 6778.623 442.926 6734.249
+  angles 0 -89.403 0
+ }
+ {
+  coords 6778.582 442.926 6734.388
+  angles 0 -96.79 0
+ }
+ {
+  coords 6778.507 442.926 6734.384
+  angles 0 -96.79 0
+ }
+ {
+  coords 6778.43 442.926 6734.387
+  angles 0 -100.658 0
+ }
+ {
+  coords 6778.357 442.926 6734.373
+  angles 0 -96.79 0
+ }
+ {
+  coords 6506.327 494.775 6648.864
+  angles 0 -35.838 0
+ }
+ {
+  coords 6506.269 494.775 6648.952
+  angles 0 -35.838 0
+ }
+ {
+  coords 6506.211 494.775 6649.027
+  angles 0 -35.838 0
+ }
+ {
+  coords 6506.274 494.775 6649.2
+  angles 0 -35.838 0
+ }
+ {
+  coords 6506.332 494.775 6649.125
+  angles 0 -35.838 0
+ }
+ {
+  coords 6506.39 494.775 6649.037
+  angles 0 -35.838 0
+ }
+ {
+  coords 6506.492 494.775 6648.951
+  angles 0 -47.594 0
+ }
+}
+$grp GenericEntity : "{97AFF96B7AB95845}Prefabs/Weapons/Explosives/DemoBlock_TSh400g/DemoBlock_TSh400g_Fuze_VZD-1M.et" {
+ {
+  coords 6778.356 443.434 6734.209
+  angles -0.184 -58.91 -90.111
+ }
+ {
+  coords 6778.448 443.434 6734.254
+  angles -0.214 -95.962 -89.978
+ }
+ {
+  coords 6778.354 443.434 6734.355
+  angles -0.071 -19.404 -90.203
+ }
+}
+$grp GenericEntity : "{9CCB46C6EE632C1A}Prefabs/Weapons/Magazines/Magazine_762x54_SVD_10rnd_Sniper.et" {
+ {
+  coords 6504.718 494.281 6651.263
+  angles -0.327 137.367 -89.695
+ }
+ {
+  coords 6504.859 494.289 6651.31
+  angles -0.432 165.836 -89.888
+ }
+ {
+  coords 6504.789 494.288 6651.172
+  angles -0.139 108.48 -89.576
+ }
+ {
+  coords 6504.941 494.288 6651.202
+  angles -0.327 137.367 -89.695
+ }
+}
+$grp GenericEntity : "{BC6C9476FB3219A7}Prefabs/Weapons/Rifles/AK74/Rifle_AK74N_GP25.et" {
+ {
+  components {
+   WeaponComponent "{CFBAA4B706BA66E8}" {
+    components {
+     MuzzleComponent "{CA6BE4D6B867541F}" {
+      MagazineTemplate ""
+     }
+    }
+   }
+  }
+  coords 6503.698 494.068 6647.662
+  angles 83.543 -38.269 177.858
+ }
+ {
+  components {
+   WeaponComponent "{CFBAA4B706BA66E8}" {
+    components {
+     MuzzleComponent "{CA6BE4D6B867541F}" {
+      MagazineTemplate ""
+     }
+    }
+   }
+  }
+  coords 6500.916 494.068 6646.369
+  angles 83.543 139.26 177.858
+ }
+}
+$grp GenericEntity : "{C72F956E4AC6A6E7}Prefabs/Systems/ScenarioFramework/Components/Area.et" {
+ NearbyMilitaryPresenceArea {
+  coords 6148.834 412.946 6171.262
+  {
+   $grp GenericEntity : "{5F9FFF4BF027B3A3}Prefabs/Systems/ScenarioFramework/Components/Layer.et" {
+    MilitaryBaseCloseLayer {
+     coords -492.868 8.46 699.817
+     {
+      $grp GenericEntity : "{8D43830F02C3F114}Prefabs/Systems/ScenarioFramework/Components/SlotAI.et" {
+       MilitaryCloseAIResidence0 {
+        components {
+         SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+          m_sObjectToSpawn "{E552DABF3636C2AD}Prefabs/Groups/OPFOR/Group_USSR_RifleSquad.et"
+          m_eAISkill ROOKIE
+          m_fPerceptionFactor 0.5
+         }
+        }
+        coords -4.076 -0.095 1.833
+       }
+       MilitaryCloseAIResidence1 {
+        components {
+         SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+          m_sObjectToSpawn "{30ED11AA4F0D41E5}Prefabs/Groups/OPFOR/Group_USSR_FireGroup.et"
+          m_eAISkill ROOKIE
+          m_fPerceptionFactor 0.5
+         }
+        }
+        coords 71.29 -0.275 -4.233
+       }
+      }
+     }
+    }
+    NearbyMillitaryVehiclesLayer {
+     coords -137.07 6.492 89.607
+     {
+      $grp GenericEntity : "{AA01691FDC4E9167}Prefabs/Systems/ScenarioFramework/Components/Slot.et" {
+       BovemontVehicle2 {
+        components {
+         SCR_ScenarioFrameworkSlotBase "{5A22E1D67E712EC8}" {
+          m_sObjectToSpawn "{1FBB492E86002BF5}Prefabs/Vehicles/Wheeled/UAZ452/UAZ452_transport.et"
+         }
+        }
+        coords 70.961 -1.21 -5.297
+        angles 0 -156.627 0
+       }
+       Slot5 {
+        components {
+         SCR_ScenarioFrameworkSlotBase "{5A22E1D67E712EC8}" {
+          m_sObjectToSpawn "{259EE7B78C51B624}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469.et"
+         }
+        }
+        coords 106.964 -2.879 -140.514
+        angles 0.644 13.333 9.791
+       }
+       Slot7 {
+        components {
+         SCR_ScenarioFrameworkSlotBase "{5A22E1D67E712EC8}" {
+          m_sObjectToSpawn "{1BABF6B33DA0AEB6}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_command.et"
+         }
+        }
+        coords 78.941 0.268 -61.975
+        angles -2.666 -82.821 0.597
+       }
+      }
+     }
+    }
+    NearbyMilitaryPresenceVillageLayer {
+     components {
+      SCR_ScenarioFrameworkLayerBase "{5A2283EA2A0B4B14}" {
+       m_eActivationType ON_TRIGGER_ACTIVATION
+      }
+     }
+     coords -0.824 1.783 43.408
+     {
+      GenericEntity NearbyMilitaryPresenceVillageWPs : "{5F9FFF4BF027B3A3}Prefabs/Systems/ScenarioFramework/Components/Layer.et" {
+       coords -5.146 0.139 -4.038
+       {
+        $grp GenericEntity : "{EBD91177954E8236}Prefabs/Systems/ScenarioFramework/Components/SlotWaypoint.et" {
+         NearbyMilitaryPresenceVillageWPPatrol1 {
+          components {
+           SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+            m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{648A5E13FD1D343F}" {
+            }
+           }
+          }
+          coords -4.598 0.555 9.794
+         }
+         NearbyMilitaryPresenceVillageWPPatrol2 {
+          components {
+           SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+            m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{648A5E13FD1D343F}" {
+            }
+           }
+          }
+          coords 54.143 -0.067 37.949
+         }
+         NearbyMilitaryPresenceVillageWPPatrol3 {
+          components {
+           SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+            m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{648A5E13FD1D343F}" {
+            }
+           }
+          }
+          coords -36.237 3.61 58.167
+         }
+         NearbyMilitaryPresenceVillageWPPatrol4 {
+          components {
+           SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+            m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{648A5E13FD1D343F}" {
+            }
+           }
+          }
+          coords -104.456 4.241 7.458
+         }
+         NearbyMilitaryPresenceVillageWPPatrol5 {
+          components {
+           SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+            m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{648A5E13FD1D343F}" {
+            }
+           }
+          }
+          coords -74.297 3.656 -48.081
+         }
+         NearbyMilitaryPresenceVillageWPPatrol6 {
+          components {
+           SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+            m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{648A5E13FD1D343F}" {
+            }
+           }
+          }
+          coords -52.526 3.922 -10.978
+         }
+         NearbyMilitaryPresenceVillageWPPatrol7 {
+          components {
+           SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+            m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{648A5E13FD1D343F}" {
+            }
+           }
+          }
+          coords -45.197 2.547 -99.437
+         }
+         NearbyMilitaryPresenceVillageWPPatrol8 {
+          components {
+           SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+            m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{648A5E13FD1D343F}" {
+            }
+           }
+          }
+          coords 67.951 -3.749 -2.615
+         }
+         NearbyMilitaryPresenceVillageWPPatrol0Cycle {
+          components {
+           SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+            m_Waypoint SCR_ScenarioFrameworkWaypointCycle "{660A7C5B2BFFA812}" {
+             m_bUseRandomOrder 1
+            }
+           }
+          }
+          coords 11.189 -1.085 -9.508
+         }
+        }
+       }
+      }
+      GenericEntity NearbyMilitaryPresenceVillageAI : "{8D43830F02C3F114}Prefabs/Systems/ScenarioFramework/Components/SlotAI.et" {
+       components {
+        SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+         m_sObjectToSpawn "{CB58D90EA14430AD}Prefabs/Groups/OPFOR/Group_USSR_SentryTeam.et"
+         m_WaypointSet SCR_ScenarioFrameworkWaypointSet "{660A7C5B244E4CC9}" {
+          m_aLayerName {
+           "NearbyMilitaryPresenceVillageWPPatrol0Cycle"
+          }
+         }
+         m_eAISkill ROOKIE
+         m_fPerceptionFactor 0.5
+        }
+       }
+       coords 5.165 -0.857 -12.015
+      }
+     }
+    }
+    NearbyMilitaryPresenceCheckpointEdge {
+     coords -303.396 0.515 -392.591
+     {
+      GenericEntity NearbyMilitaryPresenceCheckpointAI : "{8D43830F02C3F114}Prefabs/Systems/ScenarioFramework/Components/SlotAI.et" {
+       components {
+        SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+         m_sObjectToSpawn "{657590C1EC9E27D3}Prefabs/Groups/OPFOR/Group_USSR_LightFireTeam.et"
+         m_eAISkill ROOKIE
+         m_fPerceptionFactor 0.5
+        }
+       }
+       coords -2.171 0.38 6.718
+      }
+      $grp GenericEntity : "{AA01691FDC4E9167}Prefabs/Systems/ScenarioFramework/Components/Slot.et" {
+       NearbyMilitaryPresenceCar {
+        components {
+         SCR_ScenarioFrameworkSlotBase "{5A22E1D67E712EC8}" {
+          m_sObjectToSpawn "{259EE7B78C51B624}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469.et"
+         }
+        }
+        coords 8.636 0.401 11.721
+        angles -1.426 43.501 2.233
+       }
+       NearbyMilitaryPresenceCheckpointSA2 {
+        components {
+         SCR_AISmartActionSentinelComponent "{6488ACC2C127756C}" {
+          AIBehaviorTree "{684D91360A81CF19}AI/BehaviorTrees/SmartActions/SA_LoiterPost.bt"
+          Tags {
+           "LoiterPost"
+          }
+          m_vLookPosition 0 0 3.595
+          m_eLoiterAnimation SMOKING
+         }
+         ActionsManagerComponent "{6488ACC2FE1632AA}" {
+          ActionContexts {
+           UserActionContext "{6488ACC2F47143D4}" {
+            ContextName "loiter"
+            Position PointInfo "{6488ACC2015BC9B8}" {
+            }
+           }
+          }
+          additionalActions {
+           SCR_LoiterUserAction "{6488ACC21BF6635C}" {
+            ActionTitle "loiter"
+           }
+          }
+         }
+        }
+        coords -2.784 0.334 0.667
+        angles 0 73.662 0
+       }
+       NearbyMilitaryPresenceCheckpointSA1 {
+        components {
+         SCR_AISmartActionSentinelComponent "{6488ACC2C127756C}" {
+          AIBehaviorTree "{684D91360A81CF19}AI/BehaviorTrees/SmartActions/SA_LoiterPost.bt"
+          Tags {
+           "LoiterPost"
+          }
+          m_vLookPosition 0 0 3.595
+          m_eLoiterAnimation SIT
+         }
+         ActionsManagerComponent "{6488ACC2FE1632AA}" {
+          ActionContexts {
+           UserActionContext "{6488ACC2F47143D4}" {
+            ContextName "loiter"
+            Position PointInfo "{6488ACC2015BC9B8}" {
+            }
+           }
+          }
+          additionalActions {
+           SCR_LoiterUserAction "{6488ACC21BF6635C}" {
+            ActionTitle "loiter"
+           }
+          }
+         }
+        }
+        coords 21.84 -0.37 0.721
+        angles 0 179.872 0
+       }
+       NearbyMilitaryPresenceCheckpointSA3 {
+        components {
+         SCR_AISmartActionSentinelComponent "{6488ACC2C127756C}" {
+          AIBehaviorTree "{684D91360A81CF19}AI/BehaviorTrees/SmartActions/SA_LoiterPost.bt"
+          Tags {
+           "LoiterPost"
+          }
+          m_vLookPosition 0 0 3.595
+          m_eLoiterAnimation SIT
+         }
+         ActionsManagerComponent "{6488ACC2FE1632AA}" {
+          ActionContexts {
+           UserActionContext "{6488ACC2F47143D4}" {
+            ContextName "loiter"
+            Position PointInfo "{6488ACC2015BC9B8}" {
+            }
+           }
+          }
+          additionalActions {
+           SCR_LoiterUserAction "{6488ACC21BF6635C}" {
+            ActionTitle "loiter"
+           }
+          }
+         }
+        }
+        coords 19.996 -0.37 -1.59
+        angles 0 74.872 0
+       }
+       NearbyMilitaryPresenceCheckpointSA4 {
+        components {
+         SCR_AISmartActionSentinelComponent "{6488ACC2C127756C}" {
+          AIBehaviorTree "{684D91360A81CF19}AI/BehaviorTrees/SmartActions/SA_LoiterPost.bt"
+          Tags {
+           "LoiterPost"
+          }
+          m_vLookPosition 0 0 3.595
+          m_eLoiterAnimation SIT
+         }
+         ActionsManagerComponent "{6488ACC2FE1632AA}" {
+          ActionContexts {
+           UserActionContext "{6488ACC2F47143D4}" {
+            ContextName "loiter"
+            Position PointInfo "{6488ACC2015BC9B8}" {
+            }
+           }
+          }
+          additionalActions {
+           SCR_LoiterUserAction "{6488ACC21BF6635C}" {
+            ActionTitle "loiter"
+           }
+          }
+         }
+        }
+        coords 23.807 -0.37 -2.446
+        angles 0 -45.128 0
+       }
+      }
+     }
+    }
+    NearbyMilitaryPresenceCheckpointCenter {
+     coords -73.493 5.804 56.671
+     {
+      $grp GenericEntity : "{8D43830F02C3F114}Prefabs/Systems/ScenarioFramework/Components/SlotAI.et" {
+       NearbyMilitaryPresenceCheckpointCenterAI1 {
+        components {
+         SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+          m_sObjectToSpawn "{13A616F83A41C610}Prefabs/Groups/OPFOR/KLMK/Group_USSR_FireGroup_KLMK.et"
+          m_eAISkill ROOKIE
+          m_fPerceptionFactor 0.5
+         }
+        }
+        coords -16.192 0.185 -40.376
+        angles 0 -96.567 0
+       }
+       NearbyMilitaryPresenceCheckpointCenterAI2 {
+        components {
+         SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+          m_sObjectToSpawn "{5B08C42EA0661A20}Prefabs/Groups/OPFOR/KLMK/Group_USSR_LightFireTeam_KLMK.et"
+          m_eAISkill ROOKIE
+          m_fPerceptionFactor 0.5
+         }
+        }
+        coords 19.094 -1.503 62.367
+        angles 0 4.104 0
+       }
+      }
+     }
+    }
+    BovemontMortar {
+     coords 0 0 0
+     {
+      $grp GenericEntity : "{8D43830F02C3F114}Prefabs/Systems/ScenarioFramework/Components/SlotAI.et" {
+       BovemontMortarAI1 {
+        components {
+         SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+          m_sObjectToSpawn "{13A616F83A41C610}Prefabs/Groups/OPFOR/KLMK/Group_USSR_FireGroup_KLMK.et"
+          m_eAISkill ROOKIE
+          m_fPerceptionFactor 0.5
+         }
+        }
+        coords -49.989 5.191 53.358
+        angles 0 -96.567 0
+       }
+       BovemontMortarAI2 {
+        components {
+         SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+          m_sObjectToSpawn "{CB58D90EA14430AD}Prefabs/Groups/OPFOR/Group_USSR_SentryTeam.et"
+          m_eAISkill ROOKIE
+          m_fPerceptionFactor 0.5
+         }
+        }
+        coords -38.405 4.276 -20.085
+       }
+       SlotAI16 {
+        components {
+         SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+          m_sObjectToSpawn "{CB58D90EA14430AD}Prefabs/Groups/OPFOR/Group_USSR_SentryTeam.et"
+          m_sWPToSpawn "{A70634B518C5C3B8}Prefabs/AI/Waypoints/AIWaypoint_Defend_Small.et"
+          m_eAISkill ROOKIE
+          m_fPerceptionFactor 0.35
+         }
+        }
+        coords -33.61 3.533 -44.103
+       }
+      }
+      $grp GenericEntity : "{AA01691FDC4E9167}Prefabs/Systems/ScenarioFramework/Components/Slot.et" {
+       BovemontMortarSA2 {
+        components {
+         SCR_AISmartActionSentinelComponent "{6488ACC2C127756C}" {
+          AIBehaviorTree "{684D91360A81CF19}AI/BehaviorTrees/SmartActions/SA_LoiterPost.bt"
+          Tags {
+           "LoiterPost"
+          }
+          m_vLookPosition 0 0 3.595
+          m_eLoiterAnimation SMOKING
+         }
+         ActionsManagerComponent "{6488ACC2FE1632AA}" {
+          ActionContexts {
+           UserActionContext "{6488ACC2F47143D4}" {
+            ContextName "loiter"
+            Position PointInfo "{6488ACC2015BC9B8}" {
+            }
+           }
+          }
+          additionalActions {
+           SCR_LoiterUserAction "{6488ACC21BF6635C}" {
+            ActionTitle "loiter"
+           }
+          }
+         }
+        }
+        coords -27.869 2.88 -51.123
+        angles -8.598 90.413 0
+       }
+       BovemontMortarSA1 {
+        components {
+         SCR_AISmartActionSentinelComponent "{6488ACC2C127756C}" {
+          AIBehaviorTree "{684D91360A81CF19}AI/BehaviorTrees/SmartActions/SA_LoiterPost.bt"
+          Tags {
+           "LoiterPost"
+          }
+          m_vLookPosition 0 0 3.595
+          m_eLoiterAnimation SIT
+         }
+         ActionsManagerComponent "{6488ACC2FE1632AA}" {
+          ActionContexts {
+           UserActionContext "{6488ACC2F47143D4}" {
+            ContextName "loiter"
+            Position PointInfo "{6488ACC2015BC9B8}" {
+            }
+           }
+          }
+          additionalActions {
+           SCR_LoiterUserAction "{6488ACC21BF6635C}" {
+            ActionTitle "loiter"
+           }
+          }
+         }
+        }
+        coords -29.017 3.19 -48.194
+        angles 0 16.671 0
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+ TASK_AREA {
+  components {
+   SCR_ScenarioFrameworkArea "{59E8CDC50969206E}" {
+    m_aTriggerActions {
+     SCR_ScenarioFrameworkCreateVariable "{64A6918102F3C74A}" {
+      m_sVariableName "OBJECTIVE_COMPLETE"
+      m_sVariableValue "0"
+     }
+    }
+   }
+  }
+  coords 6533.137 493.472 6616.833
+  {
+   $grp GenericEntity : "{5AF3BFDA2EAE56EA}Prefabs/Systems/ScenarioFramework/Components/LayerTask.et" {
+    BARS_TASK {
+     components {
+      SCR_ScenarioFrameworkLayerTask "{5A2283E9F84958A1}" {
+       m_sTaskTitle "#AR-KS04_Task_Title_BARS"
+       m_sTaskDescription "#AR-KS04_Task_Description_BARS"
+       m_sTaskIconSet "{10C0A9A305E8B3A4}UI/Imagesets/Tasks/Task_Icons.imageset"
+       m_sTaskIconName "Icon_M_Task_Blow_Up"
+       m_bPlaceMarkerOnSubjectSlot 1
+       m_eTaskNotificationSettings 30
+       m_aTriggerActionsOnFinish {
+        SCR_ScenarioFrameworkActionIncrementCounter "{6512D38A480FE318}" {
+         m_iMaxNumberOfActivations 1
+         m_sCounterName "TASK_PROGRESSION_COUNTER"
+        }
+        SCR_ScenarioFrameworkActionVoiceOverPlaySequence "{65FAB77B1CA44BE1}" {
+         m_sSequenceName "BARS destroyed"
+         m_ActorGetter SCR_ScenarioFrameworkGetPlayerEntity "{65FAB77B10F61558}" {
+         }
+        }
+       }
+      }
+     }
+     coords 0 0 0
+     {
+      GenericEntity BARS : "{D5F479FD905C73C1}Prefabs/Systems/ScenarioFramework/Components/SlotTask.et" {
+       components {
+        SCR_ScenarioFrameworkSlotTask "{609CCA8A5D36FACD}" {
+         m_aActivationActions {
+          SCR_ScenarioFrameworkActionOnDamageStateChanged "{652E83FC9918EFD6}" {
+           m_Getter SCR_ScenarioFrameworkGetNearestEntity "{65DE7D8F2ACF9145}" {
+            m_CenterEntityGetter SCR_ScenarioFrameworkGetLayerBase "{65DE7D8F24080EDA}" {
+             m_sLayerBaseName "BARS"
+            }
+            m_fRadius 10
+            m_sSearchedEntityResourceName "{C1B4E557FB2126ED}Assets/Structures/Military/Antennas/Antenna_BARS_01/Antenna_BARS_01_transmitter.xob"
+           }
+           m_aAction {
+            SCR_ScenarioFrameworkActionChangeTaskState "{648A9221C6C5F1C0}" {
+             m_Getter SCR_ScenarioFrameworkGetTask "{648A9221F0EE6FAF}" {
+              m_sLayerTaskName "BARS_TASK"
+             }
+            }
+           }
+           m_eActivationDamageState DESTROYED
+          }
+         }
+        }
+       }
+       coords -1.298 0.004 8.123
+       angles 0 143 0
+      }
+     }
+    }
+    EXTRACTION {
+     components {
+      SCR_ScenarioFrameworkLayerTask "{5A2283E9F84958A1}" {
+       m_eActivationType ON_TRIGGER_ACTIVATION
+       m_sTaskTitle "#AR-KS04_Task_Title_Exfil"
+       m_sTaskDescription "#AR-KS04_Task_Description_Exfil"
+       m_eTaskUIVisibility LIST_ONLY
+       m_aTriggerActionsOnFinish {
+        SCR_ScenarioFrameworkActionEndMission "{6512D389D2552923}" {
+         m_bOverrideGameOverType 1
+         m_eOverriddenGameOverType VICTORY
+        }
+       }
+       m_aActionsOnCreated {
+        SCR_ScenarioFrameworkActionWaitAndExecute "{65FAB77B31F37410}" {
+         m_iDelayInSeconds 5
+         m_aActions {
+          SCR_ScenarioFrameworkActionVoiceOverPlaySequence "{65FAB77B37402DF5}" {
+           m_iMaxNumberOfActivations 1
+           m_sSequenceName "Both objective completed"
+           m_ActorGetter SCR_ScenarioFrameworkGetPlayerEntity "{65FAB77B2B5BBDB7}" {
+           }
+           m_bPlayImmediately 0
+          }
+         }
+        }
+       }
+      }
+     }
+     coords 177.484 -41.502 78.493
+     {
+      GenericEntity SlotTask2 : "{D5F479FD905C73C1}Prefabs/Systems/ScenarioFramework/Components/SlotTask.et" {
+       coords 0 0 0
+      }
+      GenericEntity EXTRACTION_RADIUS_MARKER : "{E537867C6E760514}Prefabs/Systems/ScenarioFramework/Components/SlotMarker.et" {
+       components {
+        SCR_ScenarioFrameworkSlotMarker "{5EA2BD9901E5E82E}" {
+         m_aActivationActions {
+          SCR_ScenarioFrameworkActionWaitAndExecute "{6598A363B9DFE45F}" {
+           m_iDelayInSeconds 1
+           m_bLooped 1
+           m_aActions {
+            SCR_ScenarioFrameworkActionBasedOnConditions "{6598A363BFE06E22}" {
+             m_aActivationConditions {
+              SCR_ScenarioFrameworkEntityDistanceCondition "{6598A363B3832958}" {
+               m_GetterA SCR_ScenarioFrameworkGetLayerBase "{6598A36431E3B25C}" {
+                m_sLayerBaseName "EXTRACTION_RADIUS_MARKER"
+               }
+               m_GetterB OMC_ScenarioFrameworkGetClosestPlayer "{0A1C00000000020A}" {
+                m_Getter SCR_ScenarioFrameworkGetLayerBase "{0A1C00000000030A}" {
+                 m_sLayerBaseName "EXTRACTION_RADIUS_MARKER"
+                }
+               }
+               m_fMinDistance 800
+               m_fMaxDistance -1
+              }
+              SCR_ScenarioFrameworkEntityDistanceCondition "{6598A3662DA4CB53}" {
+               m_GetterA SCR_ScenarioFrameworkGetLayerBase "{6598A36431E3B25C}" {
+                m_sLayerBaseName "NW_BASE"
+               }
+               m_GetterB OMC_ScenarioFrameworkGetClosestPlayer "{0A1C00000000020B}" {
+                m_Getter SCR_ScenarioFrameworkGetLayerBase "{0A1C00000000030B}" {
+                 m_sLayerBaseName "NW_BASE"
+                }
+               }
+               m_fMinDistance 150
+               m_fMaxDistance -1
+              }
+              SCR_ScenarioFrameworkEntityDistanceCondition "{6598A368B2BA975F}" {
+               m_GetterA SCR_ScenarioFrameworkGetLayerBase "{6598A36431E3B25C}" {
+                m_sLayerBaseName "NE_BASE"
+               }
+               m_GetterB OMC_ScenarioFrameworkGetClosestPlayer "{0A1C00000000020C}" {
+                m_Getter SCR_ScenarioFrameworkGetLayerBase "{0A1C00000000030C}" {
+                 m_sLayerBaseName "NE_BASE"
+                }
+               }
+               m_fMinDistance 500
+               m_fMaxDistance -1
+              }
+              SCR_ScenarioFrameworkEntityDistanceCondition "{6598A368A1684818}" {
+               m_GetterA SCR_ScenarioFrameworkGetLayerBase "{6598A36431E3B25C}" {
+                m_sLayerBaseName "S_BASE"
+               }
+               m_GetterB OMC_ScenarioFrameworkGetClosestPlayer "{0A1C00000000020D}" {
+                m_Getter SCR_ScenarioFrameworkGetLayerBase "{0A1C00000000030D}" {
+                 m_sLayerBaseName "S_BASE"
+                }
+               }
+               m_fMinDistance 160
+               m_fMaxDistance -1
+              }
+              SCR_ScenarioFrameworkEntityDistanceCondition "{6598A368D5A5A953}" {
+               m_GetterA SCR_ScenarioFrameworkGetLayerBase "{6598A36431E3B25C}" {
+                m_sLayerBaseName "SE_BASE"
+               }
+               m_GetterB OMC_ScenarioFrameworkGetClosestPlayer "{0A1C00000000020E}" {
+                m_Getter SCR_ScenarioFrameworkGetLayerBase "{0A1C00000000030E}" {
+                 m_sLayerBaseName "SE_BASE"
+                }
+               }
+               m_fMinDistance 500
+               m_fMaxDistance -1
+              }
+             }
+             m_aActions {
+              SCR_ScenarioFrameworkActionChangeTaskState "{6598A36440D9D1E4}" {
+               m_Getter SCR_ScenarioFrameworkGetTask "{6598A364435CC31B}" {
+                m_sLayerTaskName "EXTRACTION"
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+         m_MapMarkerType SCR_ScenarioFrameworkMarkerDotCircle "{6598A350EA88430B}" {
+          m_fRadius 800
+          m_DotColor 0 0.125 0.502 1
+          m_fDotDensity 0.06
+         }
+        }
+       }
+       coords 0 0 0
+      }
+     }
+    }
+    BUNKER_TASK {
+     components {
+      SCR_ScenarioFrameworkLayerTask "{5A2283E9F84958A1}" {
+       m_sTaskTitle "#AR-KS04_Task_Title_Electronics"
+       m_sTaskDescription "#AR-KS04_Task_Description_Electronics"
+       m_eTypeOfTask NONE
+       m_sTaskIconSet "{10C0A9A305E8B3A4}UI/Imagesets/Tasks/Task_Icons.imageset"
+       m_sTaskIconName "Icon_M_Task_Sabotage"
+       m_bPlaceMarkerOnSubjectSlot 1
+       m_eTaskNotificationSettings 30
+       m_aTriggerActionsOnFinish {
+        SCR_ScenarioFrameworkActionIncrementCounter "{6512D38A418984ED}" {
+         m_iMaxNumberOfActivations 1
+         m_sCounterName "TASK_PROGRESSION_COUNTER"
+        }
+        SCR_ScenarioFrameworkActionVoiceOverPlaySequence "{663ACDA38177171D}" {
+         m_sSequenceName "Radio equipment destroyed"
+         m_ActorGetter SCR_ScenarioFrameworkGetPlayerEntity "{663ACDA38593E4C5}" {
+         }
+        }
+       }
+      }
+     }
+     coords 334.526 -57.795 181.79
+     {
+      GenericEntity Bunker_Electronics : "{5F9FFF4BF027B3A3}Prefabs/Systems/ScenarioFramework/Components/Layer.et" {
+       components {
+        SCR_ScenarioFrameworkLayerBase "{5A2283EA2A0B4B14}" {
+         m_eActivationType ON_TRIGGER_ACTIVATION
+        }
+       }
+       coords 0 0 0
+       {
+        $grp GenericEntity : "{7586595959BA2D99}Prefabs/Systems/ScenarioFramework/Components/SlotDestroy.et" {
+         BARS_ELECTRONICS_1 {
+          components {
+           SCR_ScenarioFrameworkSlotDestroy "{5A22E1D6276BD209}" {
+            m_aActivationActions {
+             SCR_ScenarioFrameworkActionOnDamageStateChanged "{65DCA87319E8F369}" {
+              m_Getter SCR_ScenarioFrameworkGetNearestEntity "{65DCA8731C37A566}" {
+               m_CenterEntityGetter SCR_ScenarioFrameworkGetLayerBase "{65DCA8730949F463}" {
+                m_sLayerBaseName "BARS_ELECTRONICS_1"
+               }
+               m_fRadius 0.5
+               m_sSearchedEntityResourceName "{D438B8428D0F9064}Assets/Structures/BuildingsParts/Electrical/TransmitterControlPanel_02/TransmitterControlPanel_02_V2.xob"
+              }
+              m_aAction {
+               SCR_ScenarioFrameworkActionIncrementCounter "{65DCA87332528C01}" {
+                m_iMaxNumberOfActivations 1
+                m_sCounterName "BUNKER_DESTRUCTION_COUNTER"
+               }
+              }
+              m_eActivationDamageState DESTROYED
+             }
+            }
+           }
+          }
+          coords -6.303 -0.99 -16.342
+         }
+         BARS_ELECTRONICS_2 {
+          components {
+           SCR_ScenarioFrameworkSlotDestroy "{5A22E1D6276BD209}" {
+            m_aActivationActions {
+             SCR_ScenarioFrameworkActionOnDamageStateChanged "{65DCA873A711C981}" {
+              m_Getter SCR_ScenarioFrameworkGetNearestEntity "{65DCA8731C37A566}" {
+               m_CenterEntityGetter SCR_ScenarioFrameworkGetLayerBase "{65DCA8730949F463}" {
+                m_sLayerBaseName "BARS_ELECTRONICS_2"
+               }
+               m_fRadius 0.5
+               m_sSearchedEntityResourceName "{D438B8428D0F9064}Assets/Structures/BuildingsParts/Electrical/TransmitterControlPanel_02/TransmitterControlPanel_02_V2.xob"
+              }
+              m_aAction {
+               SCR_ScenarioFrameworkActionIncrementCounter "{65DCA87332528C01}" {
+                m_iMaxNumberOfActivations 1
+                m_sCounterName "BUNKER_DESTRUCTION_COUNTER"
+               }
+              }
+              m_eActivationDamageState DESTROYED
+             }
+            }
+           }
+          }
+          coords -4.987 -0.99 -16.361
+         }
+         BARS_ELECTRONICS_3 {
+          components {
+           SCR_ScenarioFrameworkSlotDestroy "{5A22E1D6276BD209}" {
+            m_aActivationActions {
+             SCR_ScenarioFrameworkActionOnDamageStateChanged "{65DCA873C4A78915}" {
+              m_Getter SCR_ScenarioFrameworkGetNearestEntity "{65DCA8731C37A566}" {
+               m_CenterEntityGetter SCR_ScenarioFrameworkGetLayerBase "{65DCA8730949F463}" {
+                m_sLayerBaseName "BARS_ELECTRONICS_3"
+               }
+               m_fRadius 1
+               m_sSearchedEntityResourceName "{4D2601DB90E8A1F4}Assets/Structures/BuildingsParts/Electrical/TransmitterControlPanel_02/TransmitterControlPanel_02_V1.xob"
+              }
+              m_aAction {
+               SCR_ScenarioFrameworkActionIncrementCounter "{65DCA87332528C01}" {
+                m_iMaxNumberOfActivations 1
+                m_sCounterName "BUNKER_DESTRUCTION_COUNTER"
+               }
+              }
+              m_eActivationDamageState DESTROYED
+             }
+            }
+           }
+          }
+          coords -3.876 -0.99 -16.421
+         }
+         BARS_ELECTRONICS_4 {
+          components {
+           SCR_ScenarioFrameworkSlotDestroy "{5A22E1D6276BD209}" {
+            m_aActivationActions {
+             SCR_ScenarioFrameworkActionOnDamageStateChanged "{65DCA873FBCE1F64}" {
+              m_Getter SCR_ScenarioFrameworkGetNearestEntity "{65DCA8731C37A566}" {
+               m_CenterEntityGetter SCR_ScenarioFrameworkGetLayerBase "{65DCA8730949F463}" {
+                m_sLayerBaseName "BARS_ELECTRONICS_4"
+               }
+               m_fRadius 5
+               m_sSearchedEntityResourceName "{D438B8428D0F9064}Assets/Structures/BuildingsParts/Electrical/TransmitterControlPanel_02/TransmitterControlPanel_02_V2.xob"
+              }
+              m_aAction {
+               SCR_ScenarioFrameworkActionIncrementCounter "{65DCA87332528C01}" {
+                m_iMaxNumberOfActivations 1
+                m_sCounterName "BUNKER_DESTRUCTION_COUNTER"
+               }
+              }
+              m_eActivationDamageState DESTROYED
+             }
+            }
+           }
+          }
+          coords -2.788 -0.99 -16.728
+          angles 0 178.219 0
+         }
+        }
+       }
+      }
+      SCR_ScenarioFrameworkLogicCounter BUNKER_DESTRUCTION_COUNTER : "{6C1792C71DCAFD55}Prefabs/Systems/ScenarioFramework/Components/Logic/LogicCounter.et" {
+       coords 0 0 0
+       m_aActions {
+        SCR_ScenarioFrameworkActionChangeTaskState "{657AC72BB4DCF1E9}" {
+         m_iMaxNumberOfActivations 1
+         m_Getter SCR_ScenarioFrameworkGetTask "{657AC72BB70A2A8D}" {
+          m_sLayerTaskName "BUNKER_TASK"
+         }
+        }
+       }
+       m_iCountTo 4
+      }
+      GenericEntity SlotTask3 : "{D5F479FD905C73C1}Prefabs/Systems/ScenarioFramework/Components/SlotTask.et" {
+       coords 0.485 0 -19.704
+      }
+     }
+    }
+   }
+   SCR_ScenarioFrameworkLogicCounter TASK_PROGRESSION_COUNTER : "{6C1792C71DCAFD55}Prefabs/Systems/ScenarioFramework/Components/Logic/LogicCounter.et" {
+    coords 0 0 0
+    m_aActions {
+     SCR_ScenarioFrameworkActionSpawnObjects "{6512D38A7E5DE650}" {
+      m_iMaxNumberOfActivations 1
+      m_aNameOfObjectsToSpawnOnActivation {
+       "EXTRACTION"
+      }
+     }
+    }
+    m_iCountTo 2
+    m_aOnIncreaseActions {
+     SCR_ScenarioFrameworkActionPlayMusic "{65DC81456C9F1DE7}" {
+      m_iMaxNumberOfActivations 1
+      m_sMusic "SOUND_SABOTAGE"
+     }
+    }
+   }
+  }
+ }
+ SCENARIO_LOGIC {
+  components {
+   SCR_ScenarioFrameworkArea "{59E8CDC50969206E}" {
+    m_aActivationActions {
+     SCR_ScenarioFrameworkCreateVariable "{66CAD66F23696F61}" {
+      m_sVariableName "BIS_FriendlyFireCountdown"
+      m_sVariableValue "0"
+     }
+    }
+   }
+  }
+  coords 6835.151 439.241 6757.875
+  {
+   $grp GenericEntity : "{032C15BBEBE9E1E9}Prefabs/Systems/ScenarioFramework/Components/SlotTrigger.et" {
+    NEAR_BARS_EVENTS {
+     components {
+      SCR_ScenarioFrameworkSlotTrigger "{6118D659EDB7084E}" {
+       m_aPlugins {
+        SCR_ScenarioFrameworkPluginTrigger "{6118D659EDB7085B}" {
+         m_fAreaRadius 70
+         m_eActivationPresence PLAYER
+         m_bOnce 1
+         m_aEntityEnteredActions {
+          SCR_ScenarioFrameworkActionPlayMusic "{662AD98B2A7F96C1}" {
+           m_iMaxNumberOfActivations 1
+           m_sMusic "SOUND_AROUND_ANTENNA"
+          }
+         }
+        }
+       }
+      }
+     }
+     coords -303.233 54.209 -133.021
+    }
+    NEAR_BUNKER_EVENTS {
+     components {
+      SCR_ScenarioFrameworkSlotTrigger "{6118D659EDB7084E}" {
+       m_aPlugins {
+        SCR_ScenarioFrameworkPluginTrigger "{6118D659EDB7085B}" {
+         m_fAreaRadius 50
+         m_eActivationPresence PLAYER
+         m_bOnce 1
+         m_aEntityEnteredActions {
+          SCR_ScenarioFrameworkActionPlayMusic "{662AD98B2A7F96C1}" {
+           m_iMaxNumberOfActivations 1
+           m_sMusic "SOUND_AROUND_BUNKER"
+          }
+         }
+        }
+       }
+      }
+     }
+     coords 36.793 -3.736 55.338
+    }
+   }
+   GenericEntity SIRENS : "{5F9FFF4BF027B3A3}Prefabs/Systems/ScenarioFramework/Components/Layer.et" {
+    coords 0 0 0
+    {
+     $grp GenericEntity : "{702955C2148F24DC}Prefabs/Props/Amplion_Siren.et" {
+      SIREN_1 {
+       coords -39.368 7.463 5.341
+       angles 0 46.289 0
+      }
+      SIREN_2 {
+       coords 43.86 3.602 49.122
+      }
+      SIREN_3 {
+       coords -332.235 57.763 -116.022
+       angles 0 145.913 0
+      }
+     }
+    }
+   }
+   SCR_ScenarioFrameworkLogicCounter FriendlyFire_Counter : "{6C1792C71DCAFD55}Prefabs/Systems/ScenarioFramework/Components/Logic/LogicCounter.et" {
+    coords 0 0 0
+    m_aInputs {
+     SCR_ScenarioFrameworkLogicInput "{66CAD66F07198889}" {
+      m_InputAction SCR_ScenarioFrameworkActionInputOnControllableDestroyed "{66CC966C993BBE41}" {
+       m_aInstigatorContextConditions {
+        SCR_ScenarioFrameworkInstigatorContextConditionRelation "{66CC966C9D7F0FAA}" {
+         m_aVictimKillerRelations {
+          KILLED_BY_FRIENDLY_PLAYER
+         }
+        }
+        SCR_ScenarioFrameworkInstigatorContextConditionVictimTypename "{66CC964D7EBFB993}" {
+         m_aTypenamesToCheck {
+          "ChimeraCharacter"
+         }
+        }
+       }
+      }
+     }
+    }
+    m_aActions {
+     SCR_ScenarioFrameworkActionEndMission "{6602A114E4E4570E}" {
+      m_iMaxNumberOfActivations 1
+      m_bOverrideGameOverType 1
+      m_eOverriddenGameOverType END2
+     }
+    }
+    m_iCountTo 2
+    m_aOnIncreaseActions {
+     SCR_ScenarioFrameworkActionBasedOnConditions "{66CAD66F511930C9}" {
+      m_aActivationConditions {
+       SCR_ScenarioFrameworkVariableValueCondition "{66CAD66F55E3ED14}" {
+        m_sVariableName "BIS_FriendlyFireCountdown"
+        m_sVariableValueToCheck "0"
+       }
+      }
+      m_aActions {
+       SCR_ScenarioFrameworkSetVariable "{66CAD66F4BC3FC85}" {
+        m_sVariableName "BIS_FriendlyFireCountdown"
+        m_sVariableValue "1"
+       }
+       SCR_ScenarioFrameworkActionWaitAndExecute "{66CAD6519A4D83E0}" {
+        m_iDelayInSeconds 30
+        m_aActions {
+         SCR_ScenarioFrameworkActionResetCounter "{66CAD660C7406805}" {
+          m_sCounterName "FriendlyFire_Counter"
+         }
+         SCR_ScenarioFrameworkSetVariable "{66CAD66F45D4295D}" {
+          m_sVariableName "BIS_FriendlyFireCountdown"
+          m_sVariableValue "0"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+   GenericEntity SLAVE_GROUP : "{8D43830F02C3F114}Prefabs/Systems/ScenarioFramework/Components/SlotAI.et" {
+    components {
+     SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+      m_eActivationType ON_TRIGGER_ACTIVATION
+      m_aActivationActions {
+       SCR_ScenarioFrameworkSetSlotEntity "{65E06435644A9951}" {
+        m_SlotGetter SCR_ScenarioFrameworkGetLayerBase "{65E06435F9E0F008}" {
+         m_sLayerBaseName "SLAVE_GROUP"
+        }
+        m_EntityGetter SCR_ScenarioFrameworkGetPlayerGroup "{65E064359AC4EAA8}" {
+         m_bGetSlaveGroup 1
+        }
+       }
+       SCR_ScenarioFrameworkActionAI "{65E06428BF9F041F}" {
+        m_bDebug 1
+        m_aAIActions {
+         SCR_ScenarioFrameworkAIAddWaypoint "{65E06428B0CF3C7E}" {
+          m_bDebug 1
+          m_Getter SCR_ScenarioFrameworkGetSpawnedEntity "{65E06428B41C7C2D}" {
+           m_sLayerName "SLAVE_GROUP_WP"
+          }
+          m_bAddOnTopOfQueue 1
+          m_bClearPreviousWaypoints 1
+         }
+        }
+       }
+      }
+     }
+    }
+    coords 0 0 0
+   }
+   GenericEntity ONSPAWN_SETUP : "{AA01691FDC4E9167}Prefabs/Systems/ScenarioFramework/Components/Slot.et" {
+    components {
+     SCR_ScenarioFrameworkSlotBase "{5A22E1D67E712EC8}" {
+      m_eActivationType ON_TRIGGER_ACTIVATION
+      m_aActivationActions {
+       SCR_ScenarioFrameworkActionOnAllChildrenSpawned "{65868325CF439C7A}" {
+        m_Getter SCR_ScenarioFrameworkGetArrayOfAIsFromArea "{657A8CD396696E32}" {
+         m_aAreasName {
+          "TopBaseArea"
+          "MilitaryBaseArena"
+          "NearbyMilitaryPresenceArea"
+          "Base_Armory_Area"
+         }
+        }
+        m_aActions {
+         SCR_ScenarioFrameworkActionAI "{657A8CD38F17AFB1}" {
+          m_aAIActions {
+           SCR_ScenarioFrameworkAIActionOnAgentCountChanged "{6576A19AF3F8273A}" {
+            m_aActionsOnAICountChanged {
+             SCR_ScenarioFrameworkActionAddNotoriety "{6576A19AED1705A9}" {
+              m_fChange 1
+             }
+            }
+            m_eComparisonOperator LESS_OR_EQUAL
+           }
+           SCR_ScenarioFrameworkAIActionOnThreatStateChanged "{65868323A871ADDA}" {
+            m_aActionsOnThreatStateChanged {
+             SCR_ScenarioFrameworkActionAddNotoriety "{65868323AF26BAB6}" {
+              m_fChange 0.5
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+       SCR_ScenarioFrameworkActionSpawnObjects "{65DCA86BCB1C6862}" {
+        m_aNameOfObjectsToSpawnOnActivation {
+         "Bunker_Electronics"
+         "SLAVE_GROUP"
+        }
+       }
+       SCR_ScenarioFrameworkActionShowWidget "{65F089E5740C3F77}" {
+        m_sLayout "{154FA26B098EC2CF}UI/ScenarioInfoHUD/ScenarioInfoElement.layout"
+        m_iHideTimeDelay 5
+        m_aLines {
+         "#AR-KS04_Super_HoursOnKolguyev"
+         "#AR-KS04_Super_DateTime"
+         "#AR-KS04_Super_Location"
+        }
+       }
+       SCR_ScenarioFrameworkActionWaitAndExecute "{65FAB77A878FEBCA}" {
+        m_iDelayInSeconds 3
+        m_aActions {
+         SCR_ScenarioFrameworkActionVoiceOverPlaySequence "{65FAB77ABDA22C3B}" {
+          m_sSequenceName "Mission start"
+          m_ActorGetter SCR_ScenarioFrameworkGetArrayOfEntities "{65FAB4F5BB5BF8C1}" {
+           m_aGetters {
+            SCR_ScenarioFrameworkGetPlayerEntity "{65FAB4F5BFB05C4E}" {
+            }
+            SCR_ScenarioFrameworkGetEntityByName "{65FAB4F5B73ED612}" {
+             m_sEntityName "Goblin"
+            }
+           }
+          }
+          m_aActions {
+           SCR_ScenarioFrameworkActionShowHint "{661684E6D108159B}" {
+            m_iMaxNumberOfActivations 1
+            m_sTitle "#AR-Commanding_Commanding"
+            m_sText "#AR-FieldManual_Page_Commanding_Text_04"
+            m_sActionName "OpenCommandMenu"
+            m_sActionText "#AR-Keybind_CommandMenu"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+    coords 0 0 0
+   }
+   GenericEntity SLAVE_GROUP_WP : "{EBD91177954E8236}Prefabs/Systems/ScenarioFramework/Components/SlotWaypoint.et" {
+    components {
+     SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+      m_Waypoint SCR_ScenarioFrameworkWaypointFollow "{65E088108BD27D8B}" {
+       m_sEntityName "PLAYER"
+      }
+     }
+    }
+    coords 0 0 0
+   }
+  }
+ }
+ QRF {
+  coords 7755.498 312.937 8150.996
+  {
+   $grp GenericEntity : "{5F9FFF4BF027B3A3}Prefabs/Systems/ScenarioFramework/Components/Layer.et" {
+    QRF_NORTH {
+     coords 0 0 0
+     {
+      $grp GenericEntity : "{8D43830F02C3F114}Prefabs/Systems/ScenarioFramework/Components/SlotAI.et" {
+       QRF_N_BTR_CREW {
+        components {
+         SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+          m_eActivationType ON_TRIGGER_ACTIVATION
+          m_aActivationActions {
+           SCR_ScenarioFrameworkActionAI "{658883B547808FAC}" {
+            m_aAIActions {
+             SCR_ScenarioFrameworkAIActionMoveAIIntoVehicle "{658883B5783D8DA5}" {
+              m_VehicleGetter SCR_ScenarioFrameworkGetSpawnedEntity "{658883B57F9045DC}" {
+               m_sLayerName "QRF_N_BTR"
+              }
+              m_bCheckSlots 1
+              m_bAllowCargo 0
+             }
+            }
+           }
+          }
+          m_sObjectToSpawn "{CB58D90EA14430AD}Prefabs/Groups/OPFOR/Group_USSR_SentryTeam.et"
+          m_sWPToSpawn "{531EC45063C1F57B}Prefabs/AI/Waypoints/AIWaypoint_Wait.et"
+         }
+        }
+        coords -20.7 0.906 -63.083
+        angles 0 40.828 0
+       }
+       QRF_N_RU_SF {
+        components {
+         SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+          m_sObjectToSpawn "{4D3BBEC1A955626A}Prefabs/Groups/OPFOR/Spetsnaz/Group_USSR_Spetsnaz_Squad.et"
+         }
+        }
+        coords -22.557 1.142 -79.569
+        angles 0 -76.017 0
+       }
+       QRF_N_BRDM_CREW {
+        components {
+         SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+          m_eActivationType ON_TRIGGER_ACTIVATION
+          m_aActivationActions {
+           SCR_ScenarioFrameworkActionAI "{658883B547808FAC}" {
+            m_aAIActions {
+             SCR_ScenarioFrameworkAIActionMoveAIIntoVehicle "{658883B5783D8DA5}" {
+              m_VehicleGetter SCR_ScenarioFrameworkGetSpawnedEntity "{658883B57F9045DC}" {
+               m_sLayerName "QRF_N_BRDM"
+              }
+              m_bCheckSlots 1
+              m_bAllowCargo 0
+             }
+             SCR_ScenarioFrameworkAIAddSetting "{658883AABA377FF6}" {
+              m_Setting SCR_AICharacterStanceSetting "{658883AAB0D4B439}" {
+              }
+             }
+            }
+           }
+          }
+          m_sObjectToSpawn "{CB58D90EA14430AD}Prefabs/Groups/OPFOR/Group_USSR_SentryTeam.et"
+          m_sWPToSpawn "{531EC45063C1F57B}Prefabs/AI/Waypoints/AIWaypoint_Wait.et"
+         }
+        }
+        coords 50.518 -1.123 -72.904
+        angles 0 40.828 0
+       }
+      }
+      $grp GenericEntity : "{AA01691FDC4E9167}Prefabs/Systems/ScenarioFramework/Components/Slot.et" {
+       QRF_N_BTR {
+        components {
+         SCR_ScenarioFrameworkSlotBase "{5A22E1D67E712EC8}" {
+          m_aActivationActions {
+           SCR_ScenarioFrameworkActionSpawnObjects "{658883B55055C953}" {
+            m_aNameOfObjectsToSpawnOnActivation {
+             "QRF_N_BTR_CREW"
+            }
+           }
+          }
+          m_sObjectToSpawn "{C012BB3488BEA0C2}Prefabs/Vehicles/Wheeled/BTR70/BTR70.et"
+          m_sID "QRF_N_BTR_ENTITY"
+         }
+        }
+        coords -24.471 0.95 -66.28
+        angles 0 134.096 0
+       }
+       QRF_N_BRDM {
+        components {
+         SCR_ScenarioFrameworkSlotBase "{5A22E1D67E712EC8}" {
+          m_aActivationActions {
+           SCR_ScenarioFrameworkActionSpawnObjects "{658883B55055C953}" {
+            m_aNameOfObjectsToSpawnOnActivation {
+             "QRF_N_BRDM_CREW"
+            }
+           }
+          }
+          m_sObjectToSpawn "{254289B9C09904AB}Prefabs/Vehicles/Wheeled/BRDM2/BRDM2.et"
+          m_sID "QRF_N_BTR_ENTITY"
+         }
+        }
+        coords 47.104 -0.914 -70.058
+        angles 0 -177.485 0
+       }
+      }
+      $grp GenericEntity : "{EBD91177954E8236}Prefabs/Systems/ScenarioFramework/Components/SlotWaypoint.et" {
+       QRF_N_WP_GETIN {
+        components {
+         SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+          m_Waypoint SCR_ScenarioFrameworkWaypointGetInNearest "{658883B8350445B5}" {
+           m_bDriverAllowed 0
+          }
+         }
+        }
+        coords -24.78 1.103 -68.687
+        angles 0 40.828 0
+       }
+       QRF_N_WP_MOVE {
+        components {
+         SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+          m_Waypoint SCR_ScenarioFrameworkWaypointMove "{658883B40E481CBC}" {
+          }
+         }
+        }
+        coords -780.287 124.44 -1320.256
+       }
+      }
+     }
+    }
+    QRF_EAST {
+     coords -657.027 1.493 -2120.486
+     angles 0 -99.034 0
+     {
+      $grp GenericEntity : "{8D43830F02C3F114}Prefabs/Systems/ScenarioFramework/Components/SlotAI.et" {
+       QRF_E_SQUAD {
+        components {
+         SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+          m_eActivationType ON_TRIGGER_ACTIVATION
+          m_aActivationActions {
+           SCR_ScenarioFrameworkActionAI "{658883A00DAF2419}" {
+            m_Getter SCR_ScenarioFrameworkGetLayerBase "{658883A19C69BCFB}" {
+             m_sLayerBaseName "QRF_E_SQUAD"
+            }
+            m_aAIActions {
+             SCR_ScenarioFrameworkAIActionMoveAIIntoVehicle "{658883A1903778DF}" {
+              m_VehicleGetter SCR_ScenarioFrameworkGetSpawnedEntity "{658883A19783B776}" {
+               m_sLayerName "QRF_E_TRUCK"
+              }
+              m_bCheckSlots 1
+             }
+            }
+           }
+          }
+          m_sObjectToSpawn "{250BBF11AA24076F}Prefabs/Groups/OPFOR/Naval_Infantry/Group_USSR_RifleSquad_NI.et"
+          m_sWPToSpawn "{531EC45063C1F57B}Prefabs/AI/Waypoints/AIWaypoint_Wait.et"
+          m_eAISkill ROOKIE
+          m_fPerceptionFactor 0.5
+         }
+        }
+        coords 10.303 2.072 -14.394
+       }
+       QRF_E_TEAM {
+        components {
+         SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+          m_eActivationType ON_TRIGGER_ACTIVATION
+          m_aActivationActions {
+           SCR_ScenarioFrameworkActionAI "{658883A01DC8BBF1}" {
+            m_aAIActions {
+             SCR_ScenarioFrameworkAIActionMoveAIIntoVehicle "{658883A1903778DF}" {
+              m_VehicleGetter SCR_ScenarioFrameworkGetSpawnedEntity "{658883A19783B776}" {
+               m_sLayerName "QRF_E_TECHNICAL"
+              }
+              m_bCheckSlots 1
+              m_bAllowCargo 0
+             }
+             SCR_ScenarioFrameworkAIAddDummyPriorityAction "{658883AAFC284702}" {
+              m_fPriority 129
+             }
+            }
+           }
+          }
+          m_sObjectToSpawn "{D3117480BFB20776}Prefabs/Groups/OPFOR/Naval_Infantry/Group_USSR_ManeuverGroup_NI.et"
+          m_sWPToSpawn "{531EC45063C1F57B}Prefabs/AI/Waypoints/AIWaypoint_Wait.et"
+          m_eAISkill ROOKIE
+          m_fPerceptionFactor 0.5
+         }
+        }
+        coords -2.167 -0.036 -5.607
+       }
+      }
+      $grp GenericEntity : "{AA01691FDC4E9167}Prefabs/Systems/ScenarioFramework/Components/Slot.et" {
+       QRF_E_TRUCK {
+        components {
+         SCR_ScenarioFrameworkSlotBase "{5A22E1D67E712EC8}" {
+          m_aActivationActions {
+           SCR_ScenarioFrameworkActionSpawnObjects "{658883A17CE8883C}" {
+            m_aNameOfObjectsToSpawnOnActivation {
+             "QRF_E_SQUAD"
+            }
+           }
+          }
+          m_sObjectToSpawn "{D9B91FAB817A6033}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_transport_covered.et"
+         }
+        }
+        coords 13.665 0.633 -0.485
+       }
+       QRF_E_TECHNICAL {
+        components {
+         SCR_ScenarioFrameworkSlotBase "{5A22E1D67E712EC8}" {
+          m_aActivationActions {
+           SCR_ScenarioFrameworkActionSpawnObjects "{658883A143351BB2}" {
+            m_aNameOfObjectsToSpawnOnActivation {
+             "QRF_E_TEAM"
+            }
+           }
+          }
+          m_sObjectToSpawn "{0B4DEA8078B78A9B}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_PKM.et"
+         }
+        }
+        coords 0 0 0
+       }
+      }
+      GenericEntity QRF_E_W_GETOUT : "{EBD91177954E8236}Prefabs/Systems/ScenarioFramework/Components/SlotWaypoint.et" {
+       components {
+        SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+         m_Waypoint SCR_ScenarioFrameworkWaypointGetOut "{658883A8720D9056}" {
+         }
+        }
+       }
+       coords 673.8 178.098 497.308
+      }
+     }
+    }
+   }
+  }
+ }
+ START_AREA {
+  components {
+   SCR_ScenarioFrameworkArea "{59E8CDC50969206E}" {
+    m_aActivationActions {
+     SCR_ScenarioFrameworkActionDeleteEntity "{6502AB0AD4477AEA}" {
+      m_Getter SCR_ScenarioFrameworkGetEntityByName "{651EE15B5A3DB62F}" {
+       m_sEntityName "GreenHillMilitaryBaseArea"
+      }
+     }
+     SCR_ScenarioFrameworkActionDeleteEntity "{6502AB0AE5C66EE3}" {
+      m_Getter SCR_ScenarioFrameworkGetEntityByName "{651EE15B512373E3}" {
+       m_sEntityName "NearbyMilitaryPresenceArea"
+      }
+     }
+     SCR_ScenarioFrameworkActionWaitAndExecute "{65B2849312C02065}" {
+      m_iDelayInSeconds 1
+      m_bLooped 1
+      m_aActions {
+       SCR_ScenarioFrameworkActionBasedOnConditions "{65A8C20196C7A943}" {
+        m_aActivationConditions {
+         SCR_ScenarioFrameworkTimeSpecificCondition "{65A8C201AA1753B7}" {
+          m_iHours 17
+          m_iMinutes 45
+          m_eComparisonOperator GREATER_OR_EQUAL
+         }
+        }
+        m_aActions {
+         SCR_ScenarioFrameworkActionEndMission "{65A8C201A792867C}" {
+          m_bOverrideGameOverType 1
+          m_eOverriddenGameOverType LOOSE
+         }
+        }
+       }
+      }
+     }
+     SCR_ScenarioFrameworkActionAudioSystemPauseResume "{65B2F4468E324346}" {
+      m_bMusic 1
+     }
+     SCR_ScenarioFrameworkActionWaitAndExecute "{660CA51F8A519F1D}" {
+      m_iDelayInSeconds 20
+      m_bLooped 1
+      m_aActions {
+       SCR_ScenarioFrameworkActionPlayCommunicationSoundOnEntity "{660CA51C3754E691}" {
+        m_Getter SCR_ScenarioFrameworkGetClosestAIEntity "{660CA51C33457BF1}" {
+         m_Getter SCR_ScenarioFrameworkGetPlayerEntity "{660CA51C3EF566B3}" {
+         }
+         m_aFactionKeys {
+          "USSR"
+         }
+        }
+        m_sSound "SOUND_KS04_RADIO_CHATTER_SOVIET_OFFICER"
+       }
+      }
+     }
+    }
+   }
+  }
+  coords 5355.827 442.873 5979.884
+  angles 0 59.159 0
+  {
+   $grp GenericEntity : "{5F9FFF4BF027B3A3}Prefabs/Systems/ScenarioFramework/Components/Layer.et" {
+    SPAWN_FOREST {
+     coords 394.945 -21.385 974.375
+     angles 0 -100.996 0
+     {
+      GenericEntity SPAWN_FOREST_TEAM : "{5F9FFF4BF027B3A3}Prefabs/Systems/ScenarioFramework/Components/Layer.et" {
+       components {
+        SCR_ScenarioFrameworkLayerBase "{5A2283EA2A0B4B14}" {
+         m_eActivationType ON_TRIGGER_ACTIVATION
+        }
+       }
+       coords -3.119 0 -0.518
+       angles 0 -15.487 0
+       {
+        $grp GenericEntity : "{8D43830F02C3F114}Prefabs/Systems/ScenarioFramework/Components/SlotAI.et" {
+         MEDIC {
+          components {
+           SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+            m_aActivationActions {
+             SCR_ScenarioFrameworkActionAI "{654C83BF4F7EC76F}" {
+              m_aAIActions {
+               SCR_ScenarioFrameworkAIActionJoinGroup "{654C8381CEEC7377}" {
+                m_iPlayerId 1
+               }
+              }
+             }
+            }
+            m_sObjectToSpawn "{218217624DA44CCD}Prefabs/Characters/Factions/BLUFOR/US_Army/GreenBerets/Suppressed/Character_US_SF_Medic_S.et"
+            m_eAISkill VETERAN
+           }
+          }
+          coords 5.519 0.094 -1.032
+          angles 0 60.549 0
+         }
+         GL {
+          components {
+           SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+            m_aActivationActions {
+             SCR_ScenarioFrameworkActionAI "{654C8383451F327B}" {
+              m_aAIActions {
+               SCR_ScenarioFrameworkAIActionJoinGroup "{654C8381CEEC7377}" {
+                m_iPlayerId 1
+               }
+              }
+             }
+             SCR_ScenarioFrameworkActionSetCharacterStance "{654C83BF60EC7C0D}" {
+              m_eStance CROUCH
+             }
+            }
+            m_sObjectToSpawn "{78149A76D073D4C7}Prefabs/Characters/Factions/BLUFOR/US_Army/GreenBerets/Suppressed/Character_US_SF_GL_S.et"
+            m_eAISkill VETERAN
+           }
+          }
+          coords 2.344 -0.007 -2.792
+          angles 0 47.421 0
+         }
+         RTO {
+          components {
+           SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+            m_aActivationActions {
+             SCR_ScenarioFrameworkActionAI "{654C83BF4062EEE5}" {
+              m_aAIActions {
+               SCR_ScenarioFrameworkAIActionJoinGroup "{654C8381CEEC7377}" {
+                m_iPlayerId 1
+               }
+              }
+             }
+            }
+            m_sObjectToSpawn "{C81429173BB025F2}Prefabs/Characters/Factions/BLUFOR/US_Army/GreenBerets/Suppressed/Character_US_SF_RTO_S.et"
+            m_eAISkill VETERAN
+           }
+          }
+          coords -5.57 -0.058 -2.728
+          angles 0 81.018 0
+         }
+         SHARPSHOOTER {
+          components {
+           SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+            m_aActivationActions {
+             SCR_ScenarioFrameworkActionAI "{654C83BF4585B059}" {
+              m_aAIActions {
+               SCR_ScenarioFrameworkAIActionJoinGroup "{654C8381CEEC7377}" {
+                m_iPlayerId 1
+               }
+              }
+             }
+             SCR_ScenarioFrameworkActionSetCharacterStance "{654C83BF968DB223}" {
+              m_eStance CROUCH
+             }
+            }
+            m_sObjectToSpawn "{EC8C02BC296EEEA0}Prefabs/Characters/Factions/BLUFOR/US_Army/GreenBerets/Suppressed/Character_US_SF_Sharpshooter_S.et"
+            m_eAISkill VETERAN
+           }
+          }
+          coords 2.203 -0.041 2.545
+          angles 0 140.988 0
+         }
+         LMG {
+          components {
+           SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+            m_aActivationActions {
+             SCR_ScenarioFrameworkActionAI "{654C83BF4A6B520C}" {
+              m_aAIActions {
+               SCR_ScenarioFrameworkAIActionJoinGroup "{654C8381CEEC7377}" {
+                m_iPlayerId 1
+               }
+              }
+             }
+            }
+            m_sObjectToSpawn "{814736B62A897A2D}Prefabs/Characters/Factions/BLUFOR/US_Army/KS/Character_US_SF_LMG_Tigerstripe.et"
+            m_eAISkill VETERAN
+           }
+          }
+          coords -1.518 0.058 -6.833
+          angles 0 -132.467 0
+         }
+         SlotAI12 {
+          components {
+           SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+            m_aActivationActions {
+             SCR_ScenarioFrameworkActionAI "{654C8383451F327B}" {
+              m_aAIActions {
+               SCR_ScenarioFrameworkAIActionJoinGroup "{654C8381CEEC7377}" {
+                m_iPlayerId 1
+               }
+              }
+             }
+             SCR_ScenarioFrameworkActionSetCharacterStance "{654C83BF60EC7C0D}" {
+              m_eStance CROUCH
+             }
+             SCR_ScenarioFrameworkActionSetEntityName "{65FAB4F5EB5EC0B2}" {
+              m_sName "Goblin"
+             }
+            }
+            m_sObjectToSpawn "{201EE329F334D8AB}Prefabs/Characters/Factions/BLUFOR/US_Army/KS/KS_GoblinNormal.et"
+            m_eAISkill VETERAN
+           }
+          }
+          coords -0.586 0.014 -1.172
+          angles 0 86.628 0
+         }
+        }
+       }
+      }
+      GenericEntity SPAWN_FOREST_SPAWNPOINT : "{AA01691FDC4E9167}Prefabs/Systems/ScenarioFramework/Components/Slot.et" {
+       components {
+        SCR_ScenarioFrameworkSlotBase "{5A22E1D67E712EC8}" {
+         m_aPlugins {
+          SCR_ScenarioFrameworkPluginSpawnPoint "{6504DB11B8C0DD30}" {
+           m_Info SCR_HintUIInfo "{6504DB118ECC7B80}" {
+            Name "#AR-SP01_PointAlfa"
+            m_iPriority 0
+           }
+           m_bPassSpawnedEntity 1
+           m_aActionsOnSpawnPointUsed {
+            SCR_ScenarioFrameworkActionShowLayout "{6514B351FE228B8F}" {
+             m_sLayout "{265245C299401BF6}UI/layouts/Menus/ContentBrowser/DownloadManager/ScrollBackground.layout"
+             m_fFadeIn 0.1
+             m_fFadeOut 3
+             m_fVisibilityTime 2
+             m_fOpacityValue 1
+             m_iID 1
+            }
+            OMC_ScenarioFrameworkActionAddItemToSpawnedPlayer "{0A1C000000000001}" {
+             m_aPrefabFilter {
+              SCR_ScenarioFrameworkPrefabFilterCountNoInheritance "{65DCD4580C3B3640}" {
+               m_sPrefabName "{06B68C58B72EAAC6}Prefabs/Items/Equipment/Backpacks/Backpack_ALICE_Medium.et"
+              }
+              SCR_ScenarioFrameworkPrefabFilterCountNoInheritance "{65B65E0DA17ADC6D}" {
+               m_sPrefabName "{33CBDE73AB48172A}Prefabs/Weapons/Explosives/DemoBlock_M112/DemoBlock_M112.et"
+               m_iPrefabCount 5
+              }
+              SCR_ScenarioFrameworkPrefabFilterCountNoInheritance "{65B65E0DDB4472CF}" {
+               m_sPrefabName "{CE0AF733722B3978}Prefabs/Items/Equipment/Detonators/BlastingMachine_M34/BlastingMachine_M34.et"
+              }
+             }
+            }
+            OMC_ScenarioFrameworkActionOncePerTeam "{0A1C000000000010}" {
+             m_sKey "SQUAD_AND_SETUP"
+             m_aActions {
+              SCR_ScenarioFrameworkActionSpawnObjects "{654AD362FE136EF2}" {
+               m_aNameOfObjectsToSpawnOnActivation {
+                "SPAWN_FOREST_TEAM"
+                "ONSPAWN_SETUP"
+               }
+              }
+             }
+            }
+            SCR_ScenarioFrameworkActionSpawnObjects "{661052DF6A233974}" {
+             m_aNameOfObjectsToSpawnOnActivation {
+              "SpawnMark1"
+             }
+            }
+           }
+          }
+         }
+         m_sObjectToSpawn "{5A2220DD0C16958B}Prefabs/MP/Spawning/SpawnPoint_US.et"
+        }
+       }
+       coords -3.942 -0.062 -0.224
+       angles 0 66.351 0
+       {
+        GenericEntity SpawnMark1 : "{E537867C6E760514}Prefabs/Systems/ScenarioFramework/Components/SlotMarker.et" {
+         components {
+          SCR_ScenarioFrameworkSlotMarker "{5EA2BD9901E5E82E}" {
+           m_eActivationType ON_TRIGGER_ACTIVATION
+           m_MapMarkerType SCR_ScenarioFrameworkMarkerCustom "{652CA11B5CBB7EBE}" {
+            m_eMapMarkerIcon ENTRY_POINT
+            m_eMapMarkerColor BLUFOR
+           }
+          }
+         }
+         coords 0 0 0
+         angles 0 -24.514 0
+        }
+       }
+      }
+     }
+    }
+    SPAWN_HILLS {
+     coords -145.189 -19.842 1874.682
+     angles 0 162.055 0
+     {
+      GenericEntity SPAWN_HILLS_TEAM : "{5F9FFF4BF027B3A3}Prefabs/Systems/ScenarioFramework/Components/Layer.et" {
+       components {
+        SCR_ScenarioFrameworkLayerBase "{5A2283EA2A0B4B14}" {
+         m_eActivationType ON_TRIGGER_ACTIVATION
+        }
+       }
+       coords -3.045 1.833 16
+       angles 0 -82.428 0
+       {
+        $grp GenericEntity : "{8D43830F02C3F114}Prefabs/Systems/ScenarioFramework/Components/SlotAI.et" {
+         SlotAI5 {
+          components {
+           SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+            m_aActivationActions {
+             SCR_ScenarioFrameworkActionAI "{654C83BF4F7EC76F}" {
+              m_aAIActions {
+               SCR_ScenarioFrameworkAIActionJoinGroup "{654C8381CEEC7377}" {
+                m_iPlayerId 1
+               }
+              }
+             }
+            }
+            m_sObjectToSpawn "{9A234C5857D92187}Prefabs/Characters/Factions/BLUFOR/US_Army/GreenBerets/Character_US_SF_Medic.et"
+            m_eAISkill EXPERT
+           }
+          }
+          coords -14.594 -2.198 -15.185
+          angles 0 47.061 0
+         }
+         SlotAI4 {
+          components {
+           SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+            m_aActivationActions {
+             SCR_ScenarioFrameworkActionAI "{654C8383451F327B}" {
+              m_aAIActions {
+               SCR_ScenarioFrameworkAIActionJoinGroup "{654C8381CEEC7377}" {
+                m_iPlayerId 1
+               }
+              }
+             }
+             SCR_ScenarioFrameworkActionSetCharacterStance "{654C83BF60EC7C0D}" {
+              m_eStance CROUCH
+             }
+            }
+            m_sObjectToSpawn "{C110498284A5418F}Prefabs/Characters/Factions/BLUFOR/US_Army/GreenBerets/Character_US_SF_GL.et"
+            m_eAISkill EXPERT
+           }
+          }
+          coords -4.898 -0.497 -7.064
+          angles 0 62.478 0
+         }
+         SlotAI3 {
+          components {
+           SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+            m_aActivationActions {
+             SCR_ScenarioFrameworkActionAI "{654C83BF4062EEE5}" {
+              m_aAIActions {
+               SCR_ScenarioFrameworkAIActionJoinGroup "{654C8381CEEC7377}" {
+                m_iPlayerId 1
+               }
+              }
+             }
+            }
+            m_sObjectToSpawn "{5228D8F587B5EEDC}Prefabs/Characters/Factions/BLUFOR/US_Army/GreenBerets/Character_US_SF_RTO.et"
+            m_eAISkill EXPERT
+           }
+          }
+          coords -15.161 -1.997 -10.266
+          angles 0 74.164 0
+         }
+         SlotAI2 {
+          components {
+           SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+            m_aActivationActions {
+             SCR_ScenarioFrameworkActionAI "{654C83BF4585B059}" {
+              m_aAIActions {
+               SCR_ScenarioFrameworkAIActionJoinGroup "{654C8381CEEC7377}" {
+                m_iPlayerId 1
+               }
+              }
+             }
+             SCR_ScenarioFrameworkActionSetCharacterStance "{654C83BF968DB223}" {
+              m_eStance CROUCH
+             }
+            }
+            m_sObjectToSpawn "{ADC2DE949F566202}Prefabs/Characters/Factions/BLUFOR/US_Army/GreenBerets/Character_US_SF_Sharpshooter.et"
+            m_eAISkill EXPERT
+           }
+          }
+          coords -8.301 -0.745 -1.49
+          angles 0 105.509 0
+         }
+         SlotAI1 {
+          components {
+           SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+            m_aActivationActions {
+             SCR_ScenarioFrameworkActionAI "{654C83BF4A6B520C}" {
+              m_aAIActions {
+               SCR_ScenarioFrameworkAIActionJoinGroup "{654C8381CEEC7377}" {
+                m_iPlayerId 1
+               }
+              }
+             }
+            }
+            m_sObjectToSpawn "{6E1E87ECA5F5A7EA}Prefabs/Characters/Factions/BLUFOR/US_Army/GreenBerets/Character_US_SF_LMG.et"
+            m_eAISkill EXPERT
+           }
+          }
+          coords -19.349 -3.532 -17.068
+          angles 0 52.063 0
+         }
+         SlotAI15 {
+          components {
+           SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+            m_aActivationActions {
+             SCR_ScenarioFrameworkActionAI "{654C8383451F327B}" {
+              m_aAIActions {
+               SCR_ScenarioFrameworkAIActionJoinGroup "{654C8381CEEC7377}" {
+                m_iPlayerId 1
+               }
+              }
+             }
+             SCR_ScenarioFrameworkActionSetEntityName "{65FAB4F41C8DA3BD}" {
+              m_sName "Goblin"
+             }
+            }
+            m_sObjectToSpawn "{201EE329F334D8AB}Prefabs/Characters/Factions/BLUFOR/US_Army/KS/KS_GoblinNormal.et"
+            m_eAISkill VETERAN
+           }
+          }
+          coords -12.663 -1.387 -7.097
+          angles 0 99.073 0
+         }
+        }
+       }
+      }
+      GenericEntity SPAWN_HILLS_SPAWNPOINT : "{AA01691FDC4E9167}Prefabs/Systems/ScenarioFramework/Components/Slot.et" {
+       components {
+        SCR_ScenarioFrameworkSlotBase "{5A22E1D67E712EC8}" {
+         m_aPlugins {
+          SCR_ScenarioFrameworkPluginSpawnPoint "{6504DB11B0AE24EB}" {
+           m_Info SCR_HintUIInfo "{6504DB118ECC7B80}" {
+            Name "#AR-SP01_PointCharlie"
+            m_iPriority 0
+           }
+           m_bPassSpawnedEntity 1
+           m_aActionsOnSpawnPointUsed {
+            SCR_ScenarioFrameworkActionShowLayout "{6514B351C41344E1}" {
+             m_sLayout "{265245C299401BF6}UI/layouts/Menus/ContentBrowser/DownloadManager/ScrollBackground.layout"
+             m_fFadeIn 0.1
+             m_fFadeOut 3
+             m_fVisibilityTime 2
+             m_fOpacityValue 1
+             m_iID 1
+            }
+            OMC_ScenarioFrameworkActionAddItemToSpawnedPlayer "{0A1C000000000002}" {
+             m_aPrefabFilter {
+              SCR_ScenarioFrameworkPrefabFilterCountNoInheritance "{65DCD4580C3B3640}" {
+               m_sPrefabName "{06B68C58B72EAAC6}Prefabs/Items/Equipment/Backpacks/Backpack_ALICE_Medium.et"
+              }
+              SCR_ScenarioFrameworkPrefabFilterCountNoInheritance "{65B65E0DA17ADC6D}" {
+               m_sPrefabName "{33CBDE73AB48172A}Prefabs/Weapons/Explosives/DemoBlock_M112/DemoBlock_M112.et"
+               m_iPrefabCount 5
+              }
+              SCR_ScenarioFrameworkPrefabFilterCountNoInheritance "{65B65E0DDB4472CF}" {
+               m_sPrefabName "{CE0AF733722B3978}Prefabs/Items/Equipment/Detonators/BlastingMachine_M34/BlastingMachine_M34.et"
+              }
+             }
+            }
+            OMC_ScenarioFrameworkActionOncePerTeam "{0A1C000000000011}" {
+             m_sKey "SQUAD_AND_SETUP"
+             m_aActions {
+              SCR_ScenarioFrameworkActionSpawnObjects "{654E85DD2DA6E5DE}" {
+               m_aNameOfObjectsToSpawnOnActivation {
+                "SPAWN_HILLS_TEAM"
+                "ONSPAWN_SETUP"
+               }
+              }
+             }
+            }
+            SCR_ScenarioFrameworkActionSpawnObjects "{661052DF70898051}" {
+             m_aNameOfObjectsToSpawnOnActivation {
+              "SpawnMark3"
+             }
+            }
+           }
+          }
+         }
+         m_sObjectToSpawn "{5A2220DD0C16958B}Prefabs/MP/Spawning/SpawnPoint_US.et"
+        }
+       }
+       coords 4.191 0.592 3.541
+       angles 0 -31.594 0
+       {
+        GenericEntity SpawnMark3 : "{E537867C6E760514}Prefabs/Systems/ScenarioFramework/Components/SlotMarker.et" {
+         components {
+          SCR_ScenarioFrameworkSlotMarker "{5EA2BD9901E5E82E}" {
+           m_eActivationType ON_TRIGGER_ACTIVATION
+           m_MapMarkerType SCR_ScenarioFrameworkMarkerCustom "{652CA11B5CBB7EBE}" {
+            m_eMapMarkerIcon ENTRY_POINT
+            m_eMapMarkerColor BLUFOR
+           }
+          }
+         }
+         coords 0 0 0
+         angles -8.841 148.768 -6.7
+        }
+       }
+      }
+     }
+    }
+    SPAWN_GATE {
+     coords 377.425 -21.127 1517.575
+     angles -7.946 103.973 -7.742
+     {
+      GenericEntity SPAWN_GATE_TEAM : "{5F9FFF4BF027B3A3}Prefabs/Systems/ScenarioFramework/Components/Layer.et" {
+       components {
+        SCR_ScenarioFrameworkLayerBase "{5A2283EA2A0B4B14}" {
+         m_eActivationType ON_TRIGGER_ACTIVATION
+        }
+       }
+       coords -99.346 -6.795 42.917
+       angles 0 -92.198 0
+       {
+        $grp GenericEntity : "{8D43830F02C3F114}Prefabs/Systems/ScenarioFramework/Components/SlotAI.et" {
+         SlotAI7 {
+          components {
+           SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+            m_aActivationActions {
+             SCR_ScenarioFrameworkActionAI "{654C83BF4F7EC76F}" {
+              m_aAIActions {
+               SCR_ScenarioFrameworkAIActionJoinGroup "{654C8381CEEC7377}" {
+                m_iPlayerId 1
+               }
+              }
+             }
+            }
+            m_sObjectToSpawn "{9A234C5857D92187}Prefabs/Characters/Factions/BLUFOR/US_Army/GreenBerets/Character_US_SF_Medic.et"
+            m_eAISkill VETERAN
+           }
+          }
+          coords -16.238 0.454 -16.305
+          angles 0 -64.792 0
+         }
+         SlotAI8 {
+          components {
+           SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+            m_aActivationActions {
+             SCR_ScenarioFrameworkActionAI "{654C8383451F327B}" {
+              m_aAIActions {
+               SCR_ScenarioFrameworkAIActionJoinGroup "{654C8381CEEC7377}" {
+                m_iPlayerId 1
+               }
+              }
+             }
+             SCR_ScenarioFrameworkActionSetCharacterStance "{654C83BF60EC7C0D}" {
+              m_eStance CROUCH
+             }
+            }
+            m_sObjectToSpawn "{C110498284A5418F}Prefabs/Characters/Factions/BLUFOR/US_Army/GreenBerets/Character_US_SF_GL.et"
+            m_eAISkill VETERAN
+           }
+          }
+          coords -59.679 7.046 -79.465
+          angles 0 39.912 0
+         }
+         SlotAI9 {
+          components {
+           SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+            m_aActivationActions {
+             SCR_ScenarioFrameworkActionAI "{654C83BF4062EEE5}" {
+              m_aAIActions {
+               SCR_ScenarioFrameworkAIActionJoinGroup "{654C8381CEEC7377}" {
+                m_iPlayerId 1
+               }
+              }
+             }
+            }
+            m_sObjectToSpawn "{5228D8F587B5EEDC}Prefabs/Characters/Factions/BLUFOR/US_Army/GreenBerets/Character_US_SF_RTO.et"
+            m_eAISkill VETERAN
+           }
+          }
+          coords -65.274 5.704 -75.136
+          angles 0 -64.862 -6.536
+         }
+         SlotAI10 {
+          components {
+           SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+            m_aActivationActions {
+             SCR_ScenarioFrameworkActionAI "{654C83BF4585B059}" {
+              m_aAIActions {
+               SCR_ScenarioFrameworkAIActionJoinGroup "{654C8381CEEC7377}" {
+                m_iPlayerId 1
+               }
+              }
+             }
+             SCR_ScenarioFrameworkActionSetCharacterStance "{654C83BF968DB223}" {
+              m_eStance CROUCH
+             }
+            }
+            m_sObjectToSpawn "{ADC2DE949F566202}Prefabs/Characters/Factions/BLUFOR/US_Army/GreenBerets/Character_US_SF_Sharpshooter.et"
+            m_eAISkill VETERAN
+           }
+          }
+          coords -58.142 5.619 -69.283
+          angles 0 -145.072 0
+         }
+         SlotAI11 {
+          components {
+           SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+            m_aActivationActions {
+             SCR_ScenarioFrameworkActionAI "{654C83BF4A6B520C}" {
+              m_aAIActions {
+               SCR_ScenarioFrameworkAIActionJoinGroup "{654C8381CEEC7377}" {
+                m_iPlayerId 1
+               }
+              }
+             }
+            }
+            m_sObjectToSpawn "{6E1E87ECA5F5A7EA}Prefabs/Characters/Factions/BLUFOR/US_Army/GreenBerets/Character_US_SF_LMG.et"
+            m_eAISkill VETERAN
+           }
+          }
+          coords -49.717 6.106 -77.51
+          angles 0 -83.554 0
+         }
+         SlotAI14 {
+          components {
+           SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+            m_aActivationActions {
+             SCR_ScenarioFrameworkActionAI "{654C8383451F327B}" {
+              m_aAIActions {
+               SCR_ScenarioFrameworkAIActionJoinGroup "{654C8381CEEC7377}" {
+                m_iPlayerId 1
+               }
+              }
+             }
+             SCR_ScenarioFrameworkActionSetCharacterStance "{654C83BF60EC7C0D}" {
+              m_eStance CROUCH
+             }
+             SCR_ScenarioFrameworkActionSetEntityName "{65FAB4F419435020}" {
+              m_sName "Goblin"
+             }
+            }
+            m_sObjectToSpawn "{201EE329F334D8AB}Prefabs/Characters/Factions/BLUFOR/US_Army/KS/KS_GoblinNormal.et"
+            m_eAISkill VETERAN
+           }
+          }
+          coords -54.284 6.082 -76.833
+          angles 10.099 23.696 -4.573
+         }
+        }
+       }
+      }
+      GenericEntity SPAWN_GATE_SPAWNPOINT : "{AA01691FDC4E9167}Prefabs/Systems/ScenarioFramework/Components/Slot.et" {
+       components {
+        SCR_ScenarioFrameworkSlotBase "{5A22E1D67E712EC8}" {
+         m_aPlugins {
+          SCR_ScenarioFrameworkPluginSpawnPoint "{6504DB11B0AE24EB}" {
+           m_Info SCR_HintUIInfo "{6504DB118ECC7B80}" {
+            Name "#AR-SP01_PointBravo"
+            m_iPriority 0
+           }
+           m_bPassSpawnedEntity 1
+           m_aActionsOnSpawnPointUsed {
+            SCR_ScenarioFrameworkActionShowLayout "{6514B351C41344E1}" {
+             m_sLayout "{265245C299401BF6}UI/layouts/Menus/ContentBrowser/DownloadManager/ScrollBackground.layout"
+             m_fFadeIn 0.1
+             m_fFadeOut 3
+             m_fVisibilityTime 2
+             m_fOpacityValue 1
+             m_iID 1
+            }
+            OMC_ScenarioFrameworkActionAddItemToSpawnedPlayer "{0A1C000000000003}" {
+             m_aPrefabFilter {
+              SCR_ScenarioFrameworkPrefabFilterCountNoInheritance "{65DCD4580C3B3640}" {
+               m_sPrefabName "{06B68C58B72EAAC6}Prefabs/Items/Equipment/Backpacks/Backpack_ALICE_Medium.et"
+              }
+              SCR_ScenarioFrameworkPrefabFilterCountNoInheritance "{65B65E0DA17ADC6D}" {
+               m_sPrefabName "{33CBDE73AB48172A}Prefabs/Weapons/Explosives/DemoBlock_M112/DemoBlock_M112.et"
+               m_iPrefabCount 5
+              }
+              SCR_ScenarioFrameworkPrefabFilterCountNoInheritance "{65B65E0DDB4472CF}" {
+               m_sPrefabName "{CE0AF733722B3978}Prefabs/Items/Equipment/Detonators/BlastingMachine_M34/BlastingMachine_M34.et"
+              }
+             }
+            }
+            OMC_ScenarioFrameworkActionOncePerTeam "{0A1C000000000012}" {
+             m_sKey "SQUAD_AND_SETUP"
+             m_aActions {
+              SCR_ScenarioFrameworkActionSpawnObjects "{654E85DD2DA6E5DE}" {
+               m_aNameOfObjectsToSpawnOnActivation {
+                "SPAWN_GATE_TEAM"
+                "ONSPAWN_SETUP"
+               }
+              }
+             }
+            }
+            SCR_ScenarioFrameworkActionSpawnObjects "{661052DF7A792E92}" {
+             m_aNameOfObjectsToSpawnOnActivation {
+              "SpawnMark2"
+             }
+            }
+           }
+          }
+         }
+         m_sObjectToSpawn "{5A2220DD0C16958B}Prefabs/MP/Spawning/SpawnPoint_US.et"
+        }
+       }
+       coords -21.825 -0.816 -7.303
+       angles 0 -164.977 0
+       {
+        GenericEntity SpawnMark2 : "{E537867C6E760514}Prefabs/Systems/ScenarioFramework/Components/SlotMarker.et" {
+         components {
+          SCR_ScenarioFrameworkSlotMarker "{5EA2BD9901E5E82E}" {
+           m_eActivationType ON_TRIGGER_ACTIVATION
+           m_MapMarkerType SCR_ScenarioFrameworkMarkerCustom "{652CA11B5CBB7EBE}" {
+            m_eMapMarkerIcon ENTRY_POINT
+            m_eMapMarkerColor BLUFOR
+           }
+          }
+         }
+         coords 0 0 0
+         angles -8.841 -21.612 -6.7
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+ TopBaseArea {
+  coords 6438.679 453.274 6444.819
+  {
+   $grp GenericEntity : "{5F9FFF4BF027B3A3}Prefabs/Systems/ScenarioFramework/Components/Layer.et" {
+    MainBasePatrolWPs {
+     coords 79.307 40.101 176.034
+     {
+      $grp GenericEntity : "{EBD91177954E8236}Prefabs/Systems/ScenarioFramework/Components/SlotWaypoint.et" {
+       MainBasePatrolWPCycle {
+        components {
+         SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+          m_Waypoint SCR_ScenarioFrameworkWaypointCycle "{6488ACC701C93768}" {
+          }
+         }
+        }
+        coords 4.519 -0.032 -2.867
+       }
+       MainBasePatrolWPPatrol1 {
+        components {
+         SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+          m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{6488ACC715F100F4}" {
+           m_fCompletionRadius 1
+          }
+         }
+        }
+        coords 8.451 -0.176 -21.5
+       }
+       MainBasePatrolWPPatrol2 {
+        components {
+         SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+          m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{6488ACC715F100F4}" {
+           m_fCompletionRadius 1
+          }
+         }
+        }
+        coords 39.457 -0.472 -1.74
+       }
+       MainBasePatrolWPPatrol3 {
+        components {
+         SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+          m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{6488ACC715F100F4}" {
+           m_fCompletionRadius 1
+          }
+         }
+        }
+        coords 30.569 -0.064 27.715
+       }
+       MainBasePatrolWPPatrol4 {
+        components {
+         SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+          m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{6488ACC715F100F4}" {
+           m_fCompletionRadius 1
+          }
+         }
+        }
+        coords 5.602 -1.354 48.616
+       }
+       MainBasePatrolWPPatrol5 {
+        components {
+         SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+          m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{6488ACC715F100F4}" {
+           m_fCompletionRadius 1
+          }
+         }
+        }
+        coords -27.757 -0.003 32.976
+       }
+       MainBasePatrolWPPatrol6 {
+        components {
+         SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+          m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{6488ACC715F100F4}" {
+           m_fCompletionRadius 1
+          }
+         }
+        }
+        coords -76.654 -7.468 18.958
+       }
+      }
+     }
+    }
+    GH_PATROL_01 {
+     coords -53.283 25.789 230.062
+     {
+      $grp GenericEntity : "{5F9FFF4BF027B3A3}Prefabs/Systems/ScenarioFramework/Components/Layer.et" {
+       GH_PATROL_01_WPs {
+        coords 0 0 0
+        {
+         $grp GenericEntity : "{EBD91177954E8236}Prefabs/Systems/ScenarioFramework/Components/SlotWaypoint.et" {
+          GH_PATROL_01_WP_CYCLE {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointCycle "{6514B3466E35F003}" {
+             }
+            }
+           }
+           coords 0 0 0
+          }
+          GH_PATROL_01_WP_MOVE2 {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{65327DD3EB335A4B}" {
+             }
+            }
+           }
+           coords 321.786 -38.798 161.559
+          }
+          GH_PATROL_01_WP_MOVE3 {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{65327DD3EB335A4B}" {
+             }
+            }
+           }
+           coords 603.204 -44.821 192.074
+          }
+          GH_PATROL_01_WP_MOVE4 {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{65327DD3EB335A4B}" {
+             }
+            }
+           }
+           coords 602.766 -43.186 169.564
+          }
+          GH_PATROL_01_WP_MOVE5Wait {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointWait "{65327DD3D8B5A58F}" {
+              m_fHoldingTime 30
+             }
+            }
+           }
+           coords 604.618 -43.325 170.067
+          }
+          GH_PATROL_01_WP_MOVE6 {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{65327DD3EB335A4B}" {
+             }
+            }
+           }
+           coords 266.771 -29.916 115.405
+          }
+          GH_PATROL_01_WP_MOVE7 {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{65327DD3EB335A4B}" {
+             }
+            }
+           }
+           coords 54.816 6.97 -13.021
+          }
+          GH_PATROL_01_WP_MOVE8 {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{65327DD3EB335A4B}" {
+             }
+            }
+           }
+           coords 55.5 6.879 -16.872
+          }
+         }
+        }
+       }
+       GH_PATROL_RANDOMIZATION {
+        coords 0 0 0
+        {
+         $grp GenericEntity : "{8D43830F02C3F114}Prefabs/Systems/ScenarioFramework/Components/SlotAI.et" {
+          GH_PATROL_01_AI {
+           components {
+            SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+             m_aActivationActions {
+              SCR_ScenarioFrameworkActionAI "{6514B341B4714D3C}" {
+               m_aAIActions {
+                SCR_ScenarioFrameworkAIAddSetting "{6514B341A479FA79}" {
+                 m_Setting SCR_AICharacterMovementSpeedSetting "{6514B341DD8B4F5B}" {
+                  m_eCause SAFE
+                  m_eSpeed WALK
+                 }
+                }
+               }
+              }
+             }
+             m_sObjectToSpawn "{CB58D90EA14430AD}Prefabs/Groups/OPFOR/Group_USSR_SentryTeam.et"
+             m_WaypointSet SCR_ScenarioFrameworkWaypointSet "{6514B346F86CE285}" {
+              m_aLayerName {
+               "GH_PATROL_01_WPs"
+              }
+             }
+             m_eAIGroupFormation Column
+             m_eAISkill ROOKIE
+             m_fPerceptionFactor 0.5
+            }
+           }
+           coords 52.155 6.927 -13.579
+          }
+          GH_PATROL_02_AI {
+           components {
+            SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+             m_aActivationActions {
+              SCR_ScenarioFrameworkActionAI "{6514B341B4714D3C}" {
+               m_aAIActions {
+                SCR_ScenarioFrameworkAIAddSetting "{6514B341A479FA79}" {
+                 m_Setting SCR_AICharacterMovementSpeedSetting "{6514B341DD8B4F5B}" {
+                  m_eCause SAFE
+                  m_eSpeed WALK
+                 }
+                }
+               }
+              }
+             }
+             m_sObjectToSpawn "{CB58D90EA14430AD}Prefabs/Groups/OPFOR/Group_USSR_SentryTeam.et"
+             m_WaypointSet SCR_ScenarioFrameworkWaypointSet "{6514B346F86CE285}" {
+              m_aLayerName {
+               "GH_PATROL_01_WPs"
+              }
+             }
+             m_eAIGroupFormation Column
+             m_eAISkill ROOKIE
+             m_fPerceptionFactor 0.3
+            }
+           }
+           coords 349.445 -38.273 140.944
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+   $grp GenericEntity : "{8D43830F02C3F114}Prefabs/Systems/ScenarioFramework/Components/SlotAI.et" {
+    MainbaseSecondEntranceGuard {
+     components {
+      SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+       m_sObjectToSpawn "{A2F75E45C66B1C0A}Prefabs/Groups/OPFOR/Group_USSR_MachineGunTeam.et"
+       m_sWPToSpawn "{A70634B518C5C3B8}Prefabs/AI/Waypoints/AIWaypoint_Defend_Small.et"
+       m_eAISkill ROOKIE
+       m_fPerceptionFactor 0.7
+      }
+     }
+     coords -0.72 -0.547 -4.198
+     angles 0 -37.45 0
+    }
+    MainBaseAIPatrol {
+     components {
+      SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+       m_sObjectToSpawn "{CB58D90EA14430AD}Prefabs/Groups/OPFOR/Group_USSR_SentryTeam.et"
+       m_WaypointSet SCR_ScenarioFrameworkWaypointSet "{648A5E1119979C9A}" {
+        m_aLayerName {
+         "MainBasePatrolWPCycle"
+        }
+       }
+       m_eAISkill ROOKIE
+       m_fPerceptionFactor 0.5
+      }
+     }
+     coords 64.193 39.431 174.998
+    }
+    MainBaseAITower1 {
+     components {
+      SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+       m_aActivationActions {
+        SCR_ScenarioFrameworkActionAddItemToInventory "{659854AD7C3C12CB}" {
+         m_aPrefabFilter {
+          SCR_ScenarioFrameworkPrefabFilterCountNoInheritance "{659854AE9BE1C141}" {
+           m_sPrefabName "{9CCB46C6EE632C1A}Prefabs/Weapons/Magazines/Magazine_762x54_SVD_10rnd_Sniper.et"
+           m_iPrefabCount 2
+          }
+         }
+        }
+       }
+       m_sObjectToSpawn "{B056E800F6286831}Prefabs/Characters/Factions/OPFOR/USSR_Army/KLMK/Character_USSR_Sharpshooter_KLMK.et"
+       m_eAISkill ROOKIE
+       m_fPerceptionFactor 0.5
+      }
+     }
+     coords 7.133 36.007 203.547
+     angles 0 -37.45 0
+    }
+    MainBaseAITower2 {
+     components {
+      SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+       m_sObjectToSpawn "{E8EF64F8B943A507}Prefabs/Characters/Factions/OPFOR/USSR_Army/KLMK/Character_USSR_AAT_KLMK.et"
+       m_eAISkill ROOKIE
+       m_fPerceptionFactor 0.7
+      }
+     }
+     coords 8.634 1.98 -10.462
+     angles 0 -179.847 0
+    }
+    TopBaseOverlookAI1 {
+     components {
+      SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+       m_sObjectToSpawn "{DCB41B3746FDD1BE}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_Rifleman.et"
+       m_eAISkill ROOKIE
+      }
+     }
+     coords 136.595 38.9 188.254
+    }
+    TopBaseOverlookAI2 {
+     components {
+      SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+       m_sObjectToSpawn "{DCB41B3746FDD1BE}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_Rifleman.et"
+       m_eAISkill ROOKIE
+      }
+     }
+     coords 66.511 38.288 144.856
+    }
+    MainBaseMainForce {
+     components {
+      SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+       m_sObjectToSpawn "{CB58D90EA14430AD}Prefabs/Groups/OPFOR/Group_USSR_SentryTeam.et"
+       m_eAISkill ROOKIE
+       m_fPerceptionFactor 0.35
+      }
+     }
+     coords 91.692 40.156 201.689
+     angles 0 -179.847 0
+    }
+   }
+   $grp GenericEntity : "{AA01691FDC4E9167}Prefabs/Systems/ScenarioFramework/Components/Slot.et" {
+    MainBaseVehicle1 {
+     components {
+      SCR_ScenarioFrameworkSlotBase "{5A22E1D67E712EC8}" {
+       m_sObjectToSpawn "{259EE7B78C51B624}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469.et"
+      }
+     }
+     coords 79.033 40.207 178.893
+     angles -1.092 -118.473 0.352
+    }
+    MainBaseVehicle2 {
+     components {
+      SCR_ScenarioFrameworkSlotBase "{5A22E1D67E712EC8}" {
+       m_sObjectToSpawn "{259EE7B78C51B624}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469.et"
+      }
+     }
+     coords 101.475 40.191 193.439
+     angles 0.947 116.463 -2.288
+    }
+    MainBaseVehicle3 {
+     components {
+      SCR_ScenarioFrameworkSlotBase "{5A22E1D67E712EC8}" {
+       m_sObjectToSpawn "{6E9142CD2471741C}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_engineer.et"
+      }
+     }
+     coords 87.946 40.19 165.627
+     angles -0.135 120.313 -0.495
+    }
+   }
+  }
+ }
+ MARKERS_AREA {
+  coords 6745.21 445.805 6576.205
+  {
+   $grp GenericEntity : "{E537867C6E760514}Prefabs/Systems/ScenarioFramework/Components/SlotMarker.et" {
+    NW_BASE {
+     components {
+      SCR_ScenarioFrameworkSlotMarker "{5EA2BD9901E5E82E}" {
+       m_MapMarkerType SCR_ScenarioFrameworkMarkerCustom "{6598A3573F892097}" {
+        m_eMapMarkerIcon MARK_EXCLAMATION
+        m_eMapMarkerColor OPFOR
+       }
+      }
+     }
+     coords -1060.063 -24.438 305.584
+    }
+    NE_BASE {
+     components {
+      SCR_ScenarioFrameworkSlotMarker "{5EA2BD9901E5E82E}" {
+       m_MapMarkerType SCR_ScenarioFrameworkMarkerCustom "{6598A3573F892097}" {
+        m_eMapMarkerIcon MARK_EXCLAMATION
+        m_eMapMarkerColor OPFOR
+       }
+      }
+     }
+     coords 1010.071 -132.595 1560.249
+    }
+    S_BASE {
+     components {
+      SCR_ScenarioFrameworkSlotMarker "{5EA2BD9901E5E82E}" {
+       m_MapMarkerType SCR_ScenarioFrameworkMarkerCustom "{6598A3573F892097}" {
+        m_eMapMarkerIcon MARK_EXCLAMATION
+        m_eMapMarkerColor OPFOR
+       }
+      }
+     }
+     coords 368.433 -131.513 -544.567
+    }
+    SE_BASE {
+     components {
+      SCR_ScenarioFrameworkSlotMarker "{5EA2BD9901E5E82E}" {
+       m_MapMarkerType SCR_ScenarioFrameworkMarkerCustom "{6598A3573F892097}" {
+        m_eMapMarkerIcon MARK_EXCLAMATION
+        m_eMapMarkerColor OPFOR
+       }
+      }
+     }
+     coords 1280.298 -262.901 1163.625
+    }
+    Checkpoint1 {
+     components {
+      SCR_ScenarioFrameworkSlotMarker "{5EA2BD9901E5E82E}" {
+       m_MapMarkerType SCR_ScenarioFrameworkMarkerCustom "{652CA11B5CBB7EBE}" {
+        m_eMapMarkerIcon FORTIFICATION2
+        m_eMapMarkerColor OPFOR
+       }
+      }
+     }
+     coords -683.897 -26.937 -389.344
+    }
+    Main_Base {
+     components {
+      SCR_ScenarioFrameworkSlotMarker "{5EA2BD9901E5E82E}" {
+       m_MapMarkerType SCR_ScenarioFrameworkMarkerCustom "{6598A3573F892097}" {
+        m_eMapMarkerIcon MARK_EXCLAMATION
+        m_eMapMarkerColor OPFOR
+       }
+      }
+     }
+     coords 56.101 -3.921 176.511
+    }
+    Checkpoint2 {
+     components {
+      SCR_ScenarioFrameworkSlotMarker "{5EA2BD9901E5E82E}" {
+       m_MapMarkerType SCR_ScenarioFrameworkMarkerCustom "{652CA11B5CBB7EBE}" {
+        m_eMapMarkerIcon FORTIFICATION2
+        m_eMapMarkerColor OPFOR
+       }
+      }
+     }
+     coords -649.54 -28.092 -286.351
+    }
+    CheckpointDanger {
+     components {
+      SCR_ScenarioFrameworkSlotMarker "{5EA2BD9901E5E82E}" {
+       m_MapMarkerType SCR_ScenarioFrameworkMarkerCustom "{6598A3573F892097}" {
+        m_eMapMarkerIcon MARK_EXCLAMATION
+        m_eMapMarkerColor OPFOR
+       }
+      }
+     }
+     coords -644.849 -27.68 -349.817
+    }
+   }
+  }
+ }
+ DistantMilitaryBaseArea {
+  components {
+   SCR_ScenarioFrameworkArea "{59E8CDC50969206E}" {
+    m_bShowDebugShapesInWorkbench 1
+    m_bDynamicDespawn 1
+   }
+  }
+  coords 5775.036 419.459 6907.284
+  {
+   GenericEntity DistantMilitaryBaseAI : "{8D43830F02C3F114}Prefabs/Systems/ScenarioFramework/Components/SlotAI.et" {
+    components {
+     SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+      m_sObjectToSpawn "{A2F75E45C66B1C0A}Prefabs/Groups/OPFOR/Group_USSR_MachineGunTeam.et"
+     }
+    }
+    coords 6.204 -0.441 0.614
+    angles 0 99.682 0
+   }
+   GenericEntity DistantMilitaryBaseVehicle : "{AA01691FDC4E9167}Prefabs/Systems/ScenarioFramework/Components/Slot.et" {
+    components {
+     SCR_ScenarioFrameworkSlotBase "{5A22E1D67E712EC8}" {
+      m_sObjectToSpawn "{259EE7B78C51B624}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469.et"
+     }
+    }
+    coords 6.272 -0.57 -3.742
+    angles 0 29.792 5.643
+   }
+  }
+ }
+ MilitaryBaseArena {
+  coords 6887.616 438.011 6740.713
+  {
+   $grp GenericEntity : "{5F9FFF4BF027B3A3}Prefabs/Systems/ScenarioFramework/Components/Layer.et" {
+    MilitaryBaseTowerOccupation {
+     components {
+      SCR_ScenarioFrameworkLayerBase "{5A2283EA2A0B4B14}" {
+       m_SpawnChildren RANDOM_MULTIPLE
+       m_iRandomPercent 80
+      }
+     }
+     coords 0 0 0
+     {
+      $grp GenericEntity : "{8D43830F02C3F114}Prefabs/Systems/ScenarioFramework/Components/SlotAI.et" {
+       MilitaryBaseTowerAI1 {
+        components {
+         SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+          m_sObjectToSpawn "{23ADBBC31B6A3DC6}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_AR.et"
+          m_fPerceptionFactor 0.4
+         }
+        }
+        coords -162.479 4.319 105.22
+        angles 0 -123.869 0
+       }
+       MilitaryBaseTowerAI2 {
+        components {
+         SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+          m_sObjectToSpawn "{976AC400219898FA}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_Sharpshooter.et"
+          m_fPerceptionFactor 0.5
+         }
+        }
+        coords 90.237 2.191 105.974
+        angles 0 50.701 0
+       }
+       MilitaryBaseTowerAI3 {
+        components {
+         SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+          m_sObjectToSpawn "{96C784C502AC37DA}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_MG.et"
+          m_fPerceptionFactor 0.4
+         }
+        }
+        coords -58.365 2.8 -103.745
+        angles 0 -179.874 0
+       }
+       MilitaryBaseTowerAI4 {
+        components {
+         SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+          m_sObjectToSpawn "{23ADBBC31B6A3DC6}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_AR.et"
+          m_fPerceptionFactor 0.4
+         }
+        }
+        coords 53.076 3.132 71.28
+        angles 0 128.669 0
+       }
+      }
+     }
+    }
+    MilitaryBasePatrols {
+     coords -23.344 0.395 -6.141
+     {
+      $grp GenericEntity : "{5F9FFF4BF027B3A3}Prefabs/Systems/ScenarioFramework/Components/Layer.et" {
+       MilitaryBasePatrolsWPs {
+        coords 0 0 0
+        {
+         $grp GenericEntity : "{EBD91177954E8236}Prefabs/Systems/ScenarioFramework/Components/SlotWaypoint.et" {
+          MilitaryBasePatrolsWP01 {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{6520811A90E3A4CA}" {
+             }
+            }
+           }
+           coords -79.983 3.405 17.629
+          }
+          MilitaryBasePatrolsWP02 {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{6520811A90E3A4CA}" {
+             }
+            }
+           }
+           coords -26.887 -0.69 -53.839
+          }
+          MilitaryBasePatrolsWP03 {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{6520811A90E3A4CA}" {
+             }
+            }
+           }
+           coords 88.572 -0.31 74.18
+          }
+          MilitaryBasePatrolsWP04 {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{6520811A90E3A4CA}" {
+             }
+            }
+           }
+           coords 52.079 -1.719 -2.181
+          }
+          MilitaryBasePatrolsWP05 {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{6520811A90E3A4CA}" {
+             }
+            }
+           }
+           coords 4.42 -2.718 59.749
+          }
+          MilitaryBasePatrolsWP06 {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{6520811A90E3A4CA}" {
+             }
+            }
+           }
+           coords -111.377 0.42 112.818
+          }
+          MilitaryBasePatrolsWP07 {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{6520811A90E3A4CA}" {
+             }
+            }
+           }
+           coords 33.066 2.698 113.944
+          }
+          MilitaryBasePatrolsWP08 {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{6520811A90E3A4CA}" {
+             }
+            }
+           }
+           coords -24.25 1.782 113.983
+          }
+          MilitaryBasePatrolAI1Cycle {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointCycle "{6520811A8C5944F2}" {
+              m_aLayersWithWaypointsToCycle {
+               "MilitaryBasePatrolsWPs"
+              }
+             }
+            }
+           }
+           coords -142.114 8.343 4.769
+          }
+         }
+        }
+       }
+       MilitaryBasePatrols2WPs {
+        coords 0 0 0
+        {
+         $grp GenericEntity : "{EBD91177954E8236}Prefabs/Systems/ScenarioFramework/Components/SlotWaypoint.et" {
+          MilitaryBasePatrols2WP00Cycle {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointCycle "{65324B0A2A68DBAE}" {
+             }
+            }
+           }
+           coords 90.309 -3.377 140.707
+          }
+          MilitaryBasePatrols2WP01 {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{65324B0A29BC688F}" {
+             }
+            }
+           }
+           coords 105.256 -0.743 89.116
+          }
+          MilitaryBasePatrols2WP02 {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{65324B0A29BC688F}" {
+             }
+            }
+           }
+           coords 69.944 -2.254 96.039
+          }
+          MilitaryBasePatrols2WP03 {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{65324B0A29BC688F}" {
+             }
+            }
+           }
+           coords 134.018 -3.941 124.628
+          }
+          MilitaryBasePatrols2WP04 {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{65324B0A29BC688F}" {
+             }
+            }
+           }
+           coords 98.655 -3.556 133.621
+          }
+         }
+        }
+       }
+       MilitaryBasePatrolsRandomization {
+        components {
+         SCR_ScenarioFrameworkLayerBase "{5A2283EA2A0B4B14}" {
+          m_SpawnChildren RANDOM_ONE
+         }
+        }
+        coords 0 0 0
+        {
+         $grp GenericEntity : "{8D43830F02C3F114}Prefabs/Systems/ScenarioFramework/Components/SlotAI.et" {
+          MilitaryBasePatrolAI1 {
+           components {
+            SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+             m_sObjectToSpawn "{CB58D90EA14430AD}Prefabs/Groups/OPFOR/Group_USSR_SentryTeam.et"
+             m_WaypointSet SCR_ScenarioFrameworkWaypointSet "{6520811AD0A3E206}" {
+              m_aLayerName {
+               "MilitaryBasePatrolAI1Cycle"
+              }
+             }
+             m_eAISkill ROOKIE
+             m_fPerceptionFactor 0.5
+            }
+           }
+           coords -21.069 0.746 20.57
+          }
+          MilitaryBasePatrolAI2 {
+           components {
+            SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+             m_sObjectToSpawn "{A2F75E45C66B1C0A}Prefabs/Groups/OPFOR/Group_USSR_MachineGunTeam.et"
+             m_WaypointSet SCR_ScenarioFrameworkWaypointSet "{6520811024273A4F}" {
+              m_aLayerName {
+               "MilitaryBasePatrols2WP00Cycle"
+              }
+             }
+             m_eAISkill ROOKIE
+             m_fPerceptionFactor 0.4
+            }
+           }
+           coords 191.331 -8.347 82.242
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+    MilitaryBaseBunkerSpace {
+     coords 0 0 0
+     {
+      $grp GenericEntity : "{5F9FFF4BF027B3A3}Prefabs/Systems/ScenarioFramework/Components/Layer.et" {
+       MilitaryBaseBunkerSpaceInside {
+        coords 0 0 0
+        {
+         $grp GenericEntity : "{8D43830F02C3F114}Prefabs/Systems/ScenarioFramework/Components/SlotAI.et" {
+          MilitaryBaseBunkerInsideAI1 {
+           components {
+            SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+             m_sObjectToSpawn "{DCB41B3746FDD1BE}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_Rifleman.et"
+             m_sWPToSpawn "{A70634B518C5C3B8}Prefabs/AI/Waypoints/AIWaypoint_Defend_Small.et"
+             m_fPerceptionFactor 0.1
+            }
+           }
+           coords -19.926 -3.209 36.437
+          }
+          MilitaryBaseBunkerInsideAI2 {
+           components {
+            SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+             m_sObjectToSpawn "{D1BFE06CC12C08E1}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_AKOfficer.et"
+             m_WaypointSet SCR_ScenarioFrameworkWaypointSet "{660A7C799346F00D}" {
+              m_aLayerName {
+               "MilitaryBaseBunkerSpaceInsideWP1"
+              }
+             }
+             m_sWPToSpawn "{A70634B518C5C3B8}Prefabs/AI/Waypoints/AIWaypoint_Defend_Small.et"
+             m_fPerceptionFactor 0.01
+            }
+           }
+           coords -26.987 -3.229 38.768
+          }
+          MilitaryBaseBunkerInsideAI3 {
+           components {
+            SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+             m_sObjectToSpawn "{DCB41B3746FDD1BE}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_Rifleman.et"
+             m_WaypointSet SCR_ScenarioFrameworkWaypointSet "{660A7C79B4650D1B}" {
+              m_aLayerName {
+               "MilitaryBaseBunkerSpaceInsideWP2"
+              }
+             }
+             m_sWPToSpawn "{A70634B518C5C3B8}Prefabs/AI/Waypoints/AIWaypoint_Defend_Small.et"
+             m_fPerceptionFactor 0.01
+            }
+           }
+           coords -12.362 -3.229 39.552
+           angles 0 -102.574 0
+          }
+         }
+        }
+       }
+       MilitaryBaseBunkerSpacePatrolWPs {
+        coords 0 0 0
+        {
+         $grp GenericEntity : "{EBD91177954E8236}Prefabs/Systems/ScenarioFramework/Components/SlotWaypoint.et" {
+          MilitaryBaseBunkerSpacePatrolWP00Cycle {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointCycle "{65208110A82E175D}" {
+              m_bUseRandomOrder 1
+             }
+            }
+           }
+           coords -45.24 -2.375 46.548
+          }
+          MilitaryBaseBunkerSpacePatrolWP01 {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{65208110BE71D93D}" {
+             }
+            }
+           }
+           coords -19.112 -2.324 80.687
+          }
+          MilitaryBaseBunkerSpacePatrolWP02 {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{65208110BE71D93D}" {
+             }
+            }
+           }
+           coords -46.608 -2.323 73.885
+          }
+          MilitaryBaseBunkerSpacePatrolWP03 {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{65208110BE71D93D}" {
+             }
+            }
+           }
+           coords 7.155 -2.324 71.79
+          }
+          MilitaryBaseBunkerSpacePatrolWP04 {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{65208110BE71D93D}" {
+             }
+            }
+           }
+           coords -56.955 1.388 29.416
+          }
+          MilitaryBaseBunkerSpacePatrolWP05 {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{65208110BE71D93D}" {
+             }
+            }
+           }
+           coords -13.167 0.47 -4.49
+          }
+          MilitaryBaseBunkerSpacePatrolWP06 {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{65208110BE71D93D}" {
+             }
+            }
+           }
+           coords 61.694 0.184 63.664
+          }
+          MilitaryBaseBunkerSpacePatrolWP07 {
+           components {
+            SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+             m_Waypoint SCR_ScenarioFrameworkWaypointPatrol "{65208110BE71D93D}" {
+             }
+            }
+           }
+           coords 28.795 -2.321 92.265
+          }
+         }
+        }
+       }
+      }
+      GenericEntity MilitaryBaseBunkerSpacePatrolAI : "{8D43830F02C3F114}Prefabs/Systems/ScenarioFramework/Components/SlotAI.et" {
+       components {
+        SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+         m_sObjectToSpawn "{CB58D90EA14430AD}Prefabs/Groups/OPFOR/Group_USSR_SentryTeam.et"
+         m_WaypointSet SCR_ScenarioFrameworkWaypointSet "{6520811024273A4F}" {
+          m_aLayerName {
+           "MilitaryBaseBunkerSpacePatrolWP00Cycle"
+          }
+         }
+         m_eAISkill ROOKIE
+         m_fPerceptionFactor 0.3
+        }
+       }
+       coords -28.965 -2.133 58.907
+      }
+      $grp GenericEntity : "{AA01691FDC4E9167}Prefabs/Systems/ScenarioFramework/Components/Slot.et" {
+       MilitaryBaseBunkerSA1 {
+        components {
+         SCR_AISmartActionSentinelComponent "{6488ACC2C127756C}" {
+          AIBehaviorTree "{684D91360A81CF19}AI/BehaviorTrees/SmartActions/SA_LoiterPost.bt"
+          Tags {
+           "LoiterPost"
+          }
+          m_vLookPosition 0 0 3.595
+          m_eLoiterAnimation LOITERING
+         }
+         ActionsManagerComponent "{6488ACC2FE1632AA}" {
+          ActionContexts {
+           UserActionContext "{6488ACC2F47143D4}" {
+            ContextName "loiter"
+            Position PointInfo "{6488ACC2015BC9B8}" {
+            }
+           }
+          }
+          additionalActions {
+           SCR_LoiterUserAction "{6488ACC21BF6635C}" {
+            ActionTitle "loiter"
+           }
+          }
+         }
+        }
+        coords -27.383 -3.322 38.236
+        angles 0 77.152 0
+       }
+       MilitaryBaseBunkerSA2 {
+        components {
+         SCR_AISmartActionSentinelComponent "{6488ACC2C127756C}" {
+          AIBehaviorTree "{684D91360A81CF19}AI/BehaviorTrees/SmartActions/SA_LoiterPost.bt"
+          Tags {
+           "LoiterPost"
+          }
+          m_vLookPosition 0 0 3.595
+          m_iCharacterStance CROUCH
+          m_eLoiterAnimation LOITERING
+         }
+         ActionsManagerComponent "{6488ACC2FE1632AA}" {
+          ActionContexts {
+           UserActionContext "{6488ACC2F47143D4}" {
+            ContextName "loiter"
+            Position PointInfo "{6488ACC2015BC9B8}" {
+            }
+           }
+          }
+          additionalActions {
+           SCR_LoiterUserAction "{6488ACC21BF6635C}" {
+            ActionTitle "loiter"
+           }
+          }
+         }
+        }
+        coords -12.803 -3.322 40.427
+        angles 0 -103.402 0
+       }
+      }
+      $grp GenericEntity : "{EBD91177954E8236}Prefabs/Systems/ScenarioFramework/Components/SlotWaypoint.et" {
+       MilitaryBaseBunkerSpaceInsideWP1 {
+        components {
+         SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+          m_Waypoint SCR_ScenarioFrameworkWaypointUserAction "{660A7C7A525DFCE3}" {
+           m_sStaticEntityName "MilitaryBaseBunkerSA1"
+           m_fCompletionRadius 1
+           m_sSmartActionTag "LoiterPost"
+          }
+         }
+        }
+        coords -26.868 -3.324 38.163
+       }
+       MilitaryBaseBunkerSpaceInsideWP2 {
+        components {
+         SCR_ScenarioFrameworkSlotWaypoint "{5EEEE11FAD8EE85C}" {
+          m_Waypoint SCR_ScenarioFrameworkWaypointUserAction "{660A7C7A525DFCE3}" {
+           m_sStaticEntityName "MilitaryBaseBunkerSA2"
+           m_fCompletionRadius 1
+           m_sSmartActionTag "LoiterPost"
+          }
+         }
+        }
+        coords -13.315 -3.324 39.904
+       }
+      }
+     }
+    }
+    MilitaryBaseVehicles {
+     coords 0 0 0
+     {
+      $grp GenericEntity : "{AA01691FDC4E9167}Prefabs/Systems/ScenarioFramework/Components/Slot.et" {
+       MilitaryBaseVehicle1 {
+        components {
+         SCR_ScenarioFrameworkSlotBase "{5A22E1D67E712EC8}" {
+          m_sObjectToSpawn "{6E9142CD2471741C}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_engineer.et"
+         }
+        }
+        coords 18.999 -1.187 -1.671
+        angles 0 138.316 0
+       }
+       MilitaryBaseVehicle2 {
+        components {
+         SCR_ScenarioFrameworkSlotBase "{5A22E1D67E712EC8}" {
+          m_sObjectToSpawn "{4C81D7ED8F8C0D87}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_tanker.et"
+         }
+        }
+        coords 47.351 -1.187 24.845
+        angles 0 136.151 0
+       }
+       MilitaryBaseVehicle3 {
+        components {
+         SCR_ScenarioFrameworkSlotBase "{5A22E1D67E712EC8}" {
+          m_sObjectToSpawn "{4C81D7ED8F8C0D87}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_tanker.et"
+         }
+        }
+        coords 55.42 -1.187 32.714
+        angles 0 139.613 0
+       }
+       MilitaryBaseVehicle4 {
+        components {
+         SCR_ScenarioFrameworkSlotBase "{5A22E1D67E712EC8}" {
+          m_sObjectToSpawn "{16C1F16C9B053801}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_transport.et"
+         }
+        }
+        coords 51.193 -1.187 -4.943
+        angles 0 -44.381 0
+       }
+       MilitaryBaseVehicle5 {
+        components {
+         SCR_ScenarioFrameworkSlotBase "{5A22E1D67E712EC8}" {
+          m_sObjectToSpawn "{16C1F16C9B053801}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_transport.et"
+         }
+        }
+        coords 23.094 -1.117 -31.619
+        angles 0 -43.074 0
+       }
+       MilitaryBaseVehicle6 {
+        components {
+         SCR_ScenarioFrameworkSlotBase "{5A22E1D67E712EC8}" {
+          m_sObjectToSpawn "{1FBB492E86002BF5}Prefabs/Vehicles/Wheeled/UAZ452/UAZ452_transport.et"
+         }
+        }
+        coords 80.562 -0.143 73.167
+        angles 0 -42.756 0
+       }
+       MilitaryBaseVehicle7 {
+        components {
+         SCR_ScenarioFrameworkSlotBase "{5A22E1D67E712EC8}" {
+          m_sObjectToSpawn "{259EE7B78C51B624}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469.et"
+         }
+        }
+        coords -139.248 -0.25 123.159
+        angles 1.645 -117.049 -0.498
+       }
+       MilitaryBaseVehicle8 {
+        components {
+         SCR_ScenarioFrameworkSlotBase "{5A22E1D67E712EC8}" {
+          m_sObjectToSpawn "{1FBB492E86002BF5}Prefabs/Vehicles/Wheeled/UAZ452/UAZ452_transport.et"
+         }
+        }
+        coords -58.082 -0.243 -66.677
+        angles -0.801 17.572 1.521
+       }
+       MilitaryBaseVehicle9 {
+        components {
+         SCR_ScenarioFrameworkSlotBase "{5A22E1D67E712EC8}" {
+          m_sObjectToSpawn "{1FBB492E86002BF5}Prefabs/Vehicles/Wheeled/UAZ452/UAZ452_transport.et"
+         }
+        }
+        coords 41.428 -2.114 93.808
+        angles -2.041 -60.839 -0.248
+       }
+       MilitaryBaseVehicle10 {
+        components {
+         SCR_ScenarioFrameworkSlotBase "{5A22E1D67E712EC8}" {
+          m_sObjectToSpawn "{259EE7B78C51B624}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469.et"
+         }
+        }
+        coords 49.644 0.442 50.411
+        angles -1.718 78.128 0.05
+       }
+      }
+     }
+    }
+   }
+   $grp GenericEntity : "{8D43830F02C3F114}Prefabs/Systems/ScenarioFramework/Components/SlotAI.et" {
+    MilitaryBaseOccupants12 {
+     components {
+      SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+       m_sObjectToSpawn "{CB58D90EA14430AD}Prefabs/Groups/OPFOR/Group_USSR_SentryTeam.et"
+       m_eAISkill ROOKIE
+       m_fPerceptionFactor 0.5
+      }
+     }
+     coords -117.745 4.052 15.848
+     angles 0 48.173 0
+    }
+    MilitaryBaseMGAI {
+     components {
+      SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+       m_sObjectToSpawn "{DCB41B3746FDD1BE}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_Rifleman.et"
+       m_sWPToSpawn "{A70634B518C5C3B8}Prefabs/AI/Waypoints/AIWaypoint_Defend_Small.et"
+       m_eAISkill NOOB
+      }
+     }
+     coords -50.913 2.093 -19.352
+    }
+    MilitaryBaseVehicleWaitingAI {
+     components {
+      SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+       m_sObjectToSpawn "{A2F75E45C66B1C0A}Prefabs/Groups/OPFOR/Group_USSR_MachineGunTeam.et"
+       m_eAISkill ROOKIE
+       m_fPerceptionFactor 0.4
+      }
+     }
+     coords 49.54 0.568 52.898
+     angles 0 -30.193 0
+    }
+    MilitaryBaseGateOfficerAI1 {
+     components {
+      SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+       m_sObjectToSpawn "{98DD20EB738E324D}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_GateKeeper.et"
+       m_sWPToSpawn "{A70634B518C5C3B8}Prefabs/AI/Waypoints/AIWaypoint_Defend_Small.et"
+       m_eAISkill ROOKIE
+       m_fPerceptionFactor 0.45
+      }
+     }
+     coords -40.421 -0.234 -102.55
+     angles 0 -179.847 0
+    }
+    MilitaryBaseGateOfficerAI2 {
+     components {
+      SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+       m_sObjectToSpawn "{D1BFE06CC12C08E1}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_AKOfficer.et"
+       m_sWPToSpawn "{FAD1D789EE291964}Prefabs/AI/Waypoints/AIWaypoint_Defend_Large.et"
+       m_eAISkill ROOKIE
+       m_fPerceptionFactor 0.45
+      }
+     }
+     coords -111.186 4.394 30.519
+     angles 0 -179.847 0
+    }
+   }
+   $grp GenericEntity : "{AA01691FDC4E9167}Prefabs/Systems/ScenarioFramework/Components/Slot.et" {
+    MilitaryBaseVehicleWaitingSA2 {
+     components {
+      SCR_AISmartActionSentinelComponent "{6488ACC2C127756C}" {
+       AIBehaviorTree "{684D91360A81CF19}AI/BehaviorTrees/SmartActions/SA_LoiterPost.bt"
+       Tags {
+        "LoiterPost"
+       }
+       m_vLookPosition 0 0 3.595
+       m_eLoiterAnimation LOITERING
+      }
+      ActionsManagerComponent "{6488ACC2FE1632AA}" {
+       ActionContexts {
+        UserActionContext "{6488ACC2F47143D4}" {
+         ContextName "loiter"
+         Position PointInfo "{6488ACC2015BC9B8}" {
+         }
+        }
+       }
+       additionalActions {
+        SCR_LoiterUserAction "{6488ACC21BF6635C}" {
+         ActionTitle "loiter"
+        }
+       }
+      }
+     }
+     coords 49.707 0.401 53.209
+     angles 0 157.459 0
+    }
+    MilitaryBaseVehicleWaitingSA1 {
+     components {
+      SCR_AISmartActionSentinelComponent "{6488ACC2C127756C}" {
+       AIBehaviorTree "{684D91360A81CF19}AI/BehaviorTrees/SmartActions/SA_LoiterPost.bt"
+       Tags {
+        "LoiterPost"
+       }
+       m_vLookPosition 0 0 3.595
+       m_eLoiterAnimation SMOKING
+      }
+      ActionsManagerComponent "{6488ACC2FE1632AA}" {
+       ActionContexts {
+        UserActionContext "{6488ACC2F47143D4}" {
+         ContextName "loiter"
+         Position PointInfo "{6488ACC2015BC9B8}" {
+         }
+        }
+       }
+       additionalActions {
+        SCR_LoiterUserAction "{6488ACC21BF6635C}" {
+         ActionTitle "loiter"
+        }
+       }
+      }
+     }
+     coords 52.242 0.391 53.478
+     angles 0 -88.085 0
+    }
+   }
+  }
+ }
+ Base_Armory_Area {
+  coords 6748.307 441.812 6802.996
+  {
+   GenericEntity Armory_Guards : "{8D43830F02C3F114}Prefabs/Systems/ScenarioFramework/Components/SlotAI.et" {
+    components {
+     SCR_ScenarioFrameworkSlotAI "{5A26B3E02AC77BA0}" {
+      m_sObjectToSpawn "{61E209AA5933AC95}Prefabs/Groups/OPFOR/KLMK/Group_USSR_SentryTeam_KLMK.et"
+      m_sWPToSpawn "{A70634B518C5C3B8}Prefabs/AI/Waypoints/AIWaypoint_Defend_Small.et"
+      m_eAISkill NOOB
+      m_fPerceptionFactor 0.25
+     }
+    }
+    coords 1.606 0 -7.09
+    angles 0 -45.95 0
+   }
+   $grp GenericEntity : "{AA01691FDC4E9167}Prefabs/Systems/ScenarioFramework/Components/Slot.et" {
+    Armory_Ural {
+     components {
+      SCR_ScenarioFrameworkSlotBase "{5A22E1D67E712EC8}" {
+       m_sObjectToSpawn "{D9B91FAB817A6033}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_transport_covered.et"
+      }
+     }
+     coords -6.155 0 -3.124
+     angles 0 -31.622 0
+    }
+    Armory_UralAmmo {
+     components {
+      SCR_ScenarioFrameworkSlotBase "{5A22E1D67E712EC8}" {
+       m_sObjectToSpawn "{3336BE330C4F355B}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_ammo.et"
+      }
+     }
+     coords 2.551 0.01 3.537
+     angles 0 6.134 0
+    }
+   }
+  }
+ }
+}
+GenericEntity : "{C850A33226B8F9C1}Prefabs/Weapons/Attachments/Optics/Optic_PSO1/Optic_PSO1.et" {
+ coords 6505.275 494.28 6650.406
+ angles 6.205 -36.542 68.441
+}
+MusicManager : "{D7EE85CA6066A77B}Prefabs/Sounds/Music/MusicManager_KS_04_Sabotage.et" {
+ Music {
+  SCR_SpawnMusic "{662CAEA6078D92AB}" {
+   Interruptible 1
+  }
+  SCR_LocationMusic "{662CAEA61DC1284B}" {
+   Interruptible 0
+  }
+ }
+}
+$grp GenericEntity : "{E8A55396050E1762}Prefabs/Weapons/Launchers/RPG7/Launcher_RPG7_PGO7.et" {
+ {
+  coords 6778.507 443.482 6734.804
+  angles -1.81 -15.809 76.439
+ }
+ {
+  coords 6778.294 442.974 6736.443
+  angles -1.81 1.094 76.439
+ }
+ {
+  coords 6778.798 443.482 6730.991
+  angles -1.81 80.276 76.439
+ }
+}
+$grp StaticModelEntity : "{EF39F5715EF2323E}Prefabs/Structures/Walls/BarbedWire/BarbedTape_01/BarbedTape_01_Short.et" {
+ {
+  coords 6125.108 1.308 6149.547
+  angles 0 13.389 0
+ }
+ {
+  coords 6124.662 1.23 6147.671
+  angles 0 13.389 0
+ }
+ {
+  coords 6124.218 1.038 6145.804
+  angles 0 13.389 0
+ }
+ {
+  coords 6123.771 1.034 6143.93
+  angles 0 13.389 0
+ }
+ {
+  coords 6105.151 1.215 6123.548
+  angles 0 -72.811 0
+ }
+ {
+  coords 6102.572 1.112 6124.345
+  angles 0 -72.811 0
+ }
+}

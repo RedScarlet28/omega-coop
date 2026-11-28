@@ -1,0 +1,21 @@
+Omega COOP - third-party content notice
+
+Arma Reforger, Operation Omega and all related names, assets, missions, worlds,
+voice-over, text and data are (c) Bohemia Interactive a.s.
+
+These files are derived from Bohemia Interactive's Operation Omega content:
+  - OmegaCoop/Worlds/**    (world (.ent) and layer files)
+  - OmegaCoop/Missions/**  (mission headers)
+  - any other configuration that copies or modifies Bohemia Interactive data
+They remain subject to Bohemia Interactive's terms, including the Arma Reforger
+EULA and modding/Workshop terms. They are NOT licensed under the MIT License.
+
+They are only usable together with a legitimate copy of Arma Reforger, which
+supplies all the referenced assets. No Bohemia Interactive game assets
+(models, textures, sounds, paks) are included in this repository.
+
+The MIT License (see LICENSE) applies to the original work here: the scripts in
+OmegaCoop/Scripts/Game/OmegaCoop, the tools/ folder, the launcher .bat files
+and the documentation.
+
+This project is not affiliated with or endorsed by Bohemia Interactive.
