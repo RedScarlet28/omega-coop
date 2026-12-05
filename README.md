@@ -1,5 +1,7 @@
 # Omega COOP
 
+![Arma Reforger co-op gameplay](media/coop-showcase.gif)
+
 Arma Reforger's **Operation Omega** singleplayer campaign, converted so you can play all five missions in **co-op**.
 
 | # | Mission | What changed for COOP |
