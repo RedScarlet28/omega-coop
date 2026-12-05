@@ -14,6 +14,7 @@ What applies to all missions:
 
 - Dead players respawn after 20 s, next to a living teammate when one is alive.
 - The mission fails only when the **whole team** is down at the same time.
+- Mission voice-over plays for everyone, and objectives that end after a voice line (e.g. the Insertion, Steal and Villa endings) also finish on a dedicated server.
 - No replication kicks ("RplCreationError"): every mission passes a server + client join test.
 
 ## Requirements
@@ -51,7 +52,7 @@ Take the world and header for each mission from `Host Omega COOP.bat`.
 ## Known limitations
 
 - **Cutscenes are cut.** Reforger cutscene actors can't be replicated cleanly yet. Making them local leaves clients without meshes.
-- **Voice-over and some scripted triggers follow the first player** who joined, because of how the Scenario Framework looks up "the player".
+- **Voice-over plays for every player.** A few scripted checks (e.g. friendly-fire VO, notoriety targets) still look at the first player who joined.
 - There is no in-game restart. To retry, the host starts the mission again.
 - Only Insertion has been played start to finish with two players. The other four pass join tests and were played through, but have had less real-team testing. Please open an issue if something breaks.
 
